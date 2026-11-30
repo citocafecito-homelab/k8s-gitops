@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "kustomizations/**"
+      - "components/**"
       - ".github/workflows/kustomizations.yaml"
 
 jobs:
