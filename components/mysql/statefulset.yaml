@@ -46,6 +46,9 @@ spec:
           requests:
             cpu: 5m
             memory: 64Mi
+          limits:
+            cpu: 100m
+            memory: 512Mi
         livenessProbe:
           exec:
             command: [ "mysqladmin", "ping", "-h", "localhost" ]

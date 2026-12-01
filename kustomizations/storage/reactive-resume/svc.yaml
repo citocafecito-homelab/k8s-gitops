@@ -1,10 +1,10 @@
 kind: Service
 apiVersion: v1
 metadata:
-  name: reactive-resume
+  name: server
 spec:
   selector:
-    app: reactive-resume
+    app: server
   ports:
   - name: webui
     port: 3000

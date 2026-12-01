@@ -1,48 +1,30 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ntfy
+  name: server
   labels:
-    app: ntfy
+    app: server
     tier: disposable
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: ntfy
+      app: server
   template:
     metadata:
       labels:
-        app: ntfy
+        app: server
       annotations:
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: "vault"
+        vault.hashicorp.com/agent-extra-secret: "ntfy-templates"
         vault.hashicorp.com/agent-inject-secret-server.yml: "secret/data/ntfy"
-        vault.hashicorp.com/agent-inject-template-server.yml: |
-          {{- with secret "secret/data/ntfy" -}}
-          listen-http: ":80"
-          base-url: "https://ntfy.citocafecito.work"
-          
-          database-url: "postgresql://{{ .Data.data.DATABASE_USERNAME }}:{{ .Data.data.DATABASE_PASSWORD }}@ntfy-postgresql:5432/{{ .Data.data.DATABASE_NAME }}"
-          
-          attachment-cache-dir: "s3://{{ .Data.data.S3_USER }}:{{ .Data.data.S3_PASSWORD }}@ntfy?region=garage&endpoint=http://garage.storage.svc.cluster.local:3900&disable_http2=true"
-          attachment-file-size-limit: "15M"
-          attachment-expiry-duration: "3h"
-
-          web-root: "disable"
-
-          auth-default-access: "deny-all"
-          auth-users:
-            - "{{ .Data.data.ADMIN_USER }}:{{ .Data.data.ADMIN_PASSWORD }}:admin"
-
-          auth-tokens:
-            - "{{ .Data.data.ADMIN_USER }}:{{ .Data.data.ADMIN_TOKEN }}"
-          {{- end -}}
+        vault.hashicorp.com/agent-inject-template-file-server.yml: "/vault/custom/server.yml.tpl"
     spec:
-      serviceAccountName: ntfy
+      serviceAccountName: ntfy-sa
       containers:
       - name: ntfy
-        image: binwiederhier/ntfy
+        image: binwiederhier/ntfy:latest
         args: ["serve", "-c", "/vault/secrets/server.yml"]
         resources:
           requests:
