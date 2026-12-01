@@ -28,8 +28,10 @@ oauth:
     userInfoUrl: "https://api.github.com/user"
     scopes: "read:user,user:email,read:org"
     usernameClaim: "login"
-    groupsClaim: "groups"
-    allowedGroups: "citocafecito-homelab"
+    groupsClaim: ""
+    allowedGroups: ""
+    # groupsClaim: "groups"
+    # allowedGroups: "citocafecito-homelab"
 
 
 # ai:
@@ -57,8 +59,8 @@ rbac:
   roleMapping:
   {{- range $name, $map := .Data.data }}
     - name: {{ $name }}
-      users: "{{ $map.users | toJSON }}"
-      oidcGroups: {{ $map.groups | toJSON }}
+      users: {{ $map.users | toJSON }}
+      oidcGroups: []
   {{- end }}
   {{- end }}
 {{- end }}
