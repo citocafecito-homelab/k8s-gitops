@@ -1,18 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: reactive-resume
+  name: server
+  labels:
+    wait-database: "true"
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: reactive-resume
-      app.kubernetes.io/name: reactive-resume
+      app: server
+      app.kubernetes.io/name: server
   template:
     metadata:
       labels:
-        app: reactive-resume
-        app.kubernetes.io/name: reactive-resume
+        app: server
+        app.kubernetes.io/name: server
       annotations:
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: vault
@@ -20,35 +22,31 @@ spec:
         vault.hashicorp.com/agent-inject-perms-.env: "0644"
         vault.hashicorp.com/agent-inject-template-.env: |
           {{ with secret "secret/data/reactive-resume" }}
-          S3_ACCESS_KEY_ID="{{ .Data.data.S3_ACCESS_KEY }}"
-          S3_SECRET_ACCESS_KEY="{{ .Data.data.S3_SECRET_KEY }}"
+          # Application
           AUTH_SECRET="{{ .Data.data.AUTH_SECRET }}"
           ENCRYPTION_SECRET="{{ .Data.data.ENCRYPTION_SECRET }}"
+          
+          # S3 Storage
+          S3_ACCESS_KEY_ID="{{ .Data.data.S3_ACCESS_KEY }}"
+          S3_SECRET_ACCESS_KEY="{{ .Data.data.S3_SECRET_KEY }}"
+
+          # SMTP
           SMTP_HOST="{{ .Data.data.SMTP_HOST }}"
           SMTP_PORT="{{ .Data.data.SMTP_PORT }}"
           SMTP_USER="{{ .Data.data.SMTP_USER }}"
           SMTP_PASS="{{ .Data.data.SMTP_PASS }}"
+          
+          # Oauth
           GITHUB_CLIENT_ID="{{ .Data.data.GITHUB_CLIENT_ID }}"
           OAUTH_CLIENT_SECRET="{{ .Data.data.OAUTH_CLIENT_SECRET }}"
           OAUTH_SCOPES="{{ .Data.data.OAUTH_SCOPES }}"
+
+          # Database
+          DATABASE_URL="postgresql://{{ .Data.data.DATABASE_USERNAME }}:{{ .Data.data.DATABASE_PASSWORD }}@reactive-resume-postgresql:5432/{{ .Data.data.DATABASE_NAME }}"
           {{ end }}
     spec:
-      serviceAccountName: reactive-resume
+      serviceAccountName: sa
       enableServiceLinks: false
-      initContainers:
-      - name: wait-for-postgres
-        image: postgres:18-alpine
-        command:
-        - sh
-        - -c
-        - |
-          until pg_isready -h reactive-resume-postgresql -p 5432 -U $DB_NAME; do
-            echo "Esperando a que PostgreSQL esté listo..."
-            sleep 2
-          done
-        envFrom:
-        - configMapRef:
-            name: reactive-db
       containers:
       - name: reactive-resume
         image: ghcr.io/amruthpillai/reactive-resume:nightly
@@ -56,7 +54,7 @@ spec:
         args: ["--env-file=/vault/secrets/.env", "apps/server/dist/index.mjs"]
         envFrom:
         - configMapRef:
-            name: reactive-resume-config
+            name: config
         ports:
         - containerPort: 3000
         resources:
@@ -66,15 +64,3 @@ spec:
           limits:
             cpu: 500m
             memory: 512Mi
-        # livenessProbe:
-        #   httpGet:
-        #     path: /healthz
-        #     port: 3000
-        #   periodSeconds: 30
-        #   failureThreshold: 3
-        # readinessProbe:
-        #   httpGet:
-        #     path: /healthz
-        #     port: 3000
-        #   periodSeconds: 15
-        #   failureThreshold: 3

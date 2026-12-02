@@ -1,10 +1,10 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: ntfy
+  name: server
 spec:
   selector:
-    app: ntfy
+    app: server
   ports:
   - port: 80
     targetPort: 80
