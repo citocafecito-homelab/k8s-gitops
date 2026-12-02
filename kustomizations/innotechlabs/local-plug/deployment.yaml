@@ -29,8 +29,8 @@ spec:
       enableServiceLinks: false
       containers:
       - name: localplug
-        image: ghcr.io/innotechlabs01/localplug:latest
-        imagePullPolicy: IfNotPresent
+        image: ghcr.io/innotechlabs01/localplug:beta-46559042977
+        imagePullPolicy: Always
         command:
         - node
         - --env-file=/vault/secrets/environment.env
