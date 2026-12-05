@@ -33,10 +33,10 @@ spec:
         - containerPort: 5582
         resources:
           requests:
-            cpu: "1m"
+            cpu: "10m"
             memory: "128Mi"
           limits:
-            cpu: "100m"
+            cpu: "400m"
             memory: "512Mi"
         securityContext:
           runAsUser: 0
