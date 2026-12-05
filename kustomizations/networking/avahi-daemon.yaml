@@ -7,9 +7,9 @@ data:
   avahi-daemon.conf: |
     [server]
     use-ipv4=yes
-    use-ipv6=no
+    use-ipv6=yes
     enable-dbus=no
-    
+
     [reflector]
     enable-reflector=yes
     reflect-ipv=yes
@@ -26,6 +26,7 @@ apiVersion: apps/v1
 kind: DaemonSet
 metadata:
   name: avahi-reflector
+  namespace: kube-system
 spec:
   selector:
     matchLabels:
@@ -38,29 +39,29 @@ spec:
       hostNetwork: true
       dnsPolicy: ClusterFirstWithHostNet
       initContainers:
-      - name: init-config
-        image: busybox:latest
-        command: ['sh', '-c', 'cp /config-src/avahi-daemon.conf /etc/avahi-dst/avahi-daemon.conf']
-        volumeMounts:
-        - name: config-src
-          mountPath: /config-src
-        - name: config-dst
-          mountPath: /etc/avahi-dst
+        - name: init-config
+          image: busybox:latest
+          command: ['sh', '-c', 'cp /config-src/avahi-daemon.conf /etc/avahi-dst/avahi-daemon.conf']
+          volumeMounts:
+            - name: config-src
+              mountPath: /config-src
+            - name: config-dst
+              mountPath: /etc/avahi-dst
       containers:
-      - name: avahi
-        image: ydkn/avahi:latest
-        command: ["avahi-daemon"]
-        args: ["-f", "/etc/avahi/avahi-daemon.conf"]
-        securityContext:
-          capabilities:
-            add:
-            - NET_ADMIN
-        volumeMounts:
-        - name: config-dst
-          mountPath: /etc/avahi
+        - name: avahi
+          image: ydkn/avahi:latest
+          command: ["avahi-daemon"]
+          args: ["-f", "/etc/avahi/avahi-daemon.conf"]
+          securityContext:
+            capabilities:
+              add:
+                - NET_ADMIN
+          volumeMounts:
+            - name: config-dst
+              mountPath: /etc/avahi
       volumes:
-      - name: config-src
-        configMap:
-          name: avahi-config
-      - name: config-dst
-        emptyDir: {}
+        - name: config-src
+          configMap:
+            name: avahi-config
+        - name: config-dst
+          emptyDir: {}
