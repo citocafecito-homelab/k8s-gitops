@@ -22,6 +22,8 @@ spec:
         app.kubernetes.io/documentation: "https://docs.linuxserver.io/images/docker-transmission/"
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: vault
+        vault.hashicorp.com/agent-requests-cpu: "10m"
+        vault.hashicorp.com/agent-requests-mem: "32Mi"
         vault.hashicorp.com/agent-inject-secret-transmission: "secret/data/transmission"
         vault.hashicorp.com/agent-inject-template-transmission: |
           {{- with secret "secret/data/transmission" -}}
@@ -47,7 +49,7 @@ spec:
             name: transmission-auth
         resources:
           requests:
-            cpu: "50m"
+            cpu: "10m"
             memory: "128Mi"
           limits:
             cpu: "100m"
@@ -71,6 +73,10 @@ spec:
         kubernetes.io/hostname: catuai
       securityContext:
         fsGroup: 1000
+      tolerations:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
       volumes:
       - name: tun
         hostPath:

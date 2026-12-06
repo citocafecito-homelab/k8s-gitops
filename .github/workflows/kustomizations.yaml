@@ -61,4 +61,4 @@ jobs:
                -H "Priority: ${STATUS_PRIORITY}" \
                -H "Actions: view, Ver Ejecución, ${RUN_URL}" \
                -d "$REPORT_BODY" \
-               http://ntfy.core.svc.cluster.local/github-actions
+               http://ntfy-server.core.svc.cluster.local/github-actions

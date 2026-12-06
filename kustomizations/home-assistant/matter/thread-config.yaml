@@ -24,7 +24,7 @@ data:
   # Caturra OT_INFRA_IF: "enp2s0"
   OT_INFRA_IF: "enp1s0"
   OT_THREAD_IF: "wpan0"
-  OT_LOG_LEVEL: "7"
+  OT_LOG_LEVEL: "4"
   OT_REST_LISTEN_ADDR: "0.0.0.0"
   OTBR_USE_NCP_SETTINGS: "false"
   MDNS_RESPONDER: "disabled"

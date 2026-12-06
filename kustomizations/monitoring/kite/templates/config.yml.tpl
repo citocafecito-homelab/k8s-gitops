@@ -42,25 +42,25 @@ oauth:
 #   baseUrl: "https://api.openai.com/v1"
 #   maxTokens: 16384
 
-rbac:
-  {{- with secret "secret/data/kite/rbac-roles" }}
-  roles:
-  {{- range $name, $role := .Data.data }}
-    - name: {{ $name }}
-      description: "{{ $role.description }}"
-      clusters: {{ $role.clusters | toJSON }}
-      namespaces: {{ $role.namespaces | toJSON }}
-      resources: {{ $role.resources | toJSON }}
-      verbs: {{ $role.verbs | toJSON }}
-  {{- end }}
-  {{- end }}
+# rbac:
+#   {{- with secret "secret/data/kite/rbac-roles" }}
+#   roles:
+#   {{- range $name, $role := .Data.data }}
+#     - name: {{ $name }}
+#       description: "{{ $role.description }}"
+#       clusters: {{ $role.clusters | toJSON }}
+#       namespaces: {{ $role.namespaces | toJSON }}
+#       resources: {{ $role.resources | toJSON }}
+#       verbs: {{ $role.verbs | toJSON }}
+#   {{- end }}
+#   {{- end }}
   
-  {{- with secret "secret/data/kite/rbac-mapping" }}
-  roleMapping:
-  {{- range $name, $map := .Data.data }}
-    - name: {{ $name }}
-      users: {{ $map.users | toJSON }}
-      oidcGroups: []
-  {{- end }}
-  {{- end }}
+#   {{- with secret "secret/data/kite/rbac-mapping" }}
+#   roleMapping:
+#   {{- range $name, $map := .Data.data }}
+#     - name: {{ $name }}
+#       users: {{ $map.users | toJSON }}
+#       oidcGroups: []
+#   {{- end }}
+#   {{- end }}
 {{- end }}

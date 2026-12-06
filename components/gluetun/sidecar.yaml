@@ -5,9 +5,24 @@ metadata:
 spec:
   template:
     spec:
+      initContainers:
+      - name: gluetun-update-servers
+        image: qmcgaw/gluetun:v3.41.3
+        args:
+          - update
+          - -enduser
+          - -providers
+          - "$(VPN_SERVICE_PROVIDER)"
+        envFrom:
+        - configMapRef:
+            name: vpn-config
+        volumeMounts:
+          - name: config
+            mountPath: /gluetun
+            subPath: gluetun
       containers:
       - name: gluetun
-        image: qmcgaw/gluetun:v3
+        image: qmcgaw/gluetun:v3.41.3
         imagePullPolicy: IfNotPresent
         env:
         - name: OPENVPN_USER
@@ -39,6 +54,7 @@ spec:
           capabilities:
             add:
               - NET_ADMIN
+              - NET_RAW
         volumeMounts:
         - name: config
           mountPath: /config
