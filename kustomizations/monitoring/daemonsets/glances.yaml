@@ -45,7 +45,7 @@ spec:
       dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: glances
-          image: nicolargo/glances:latest
+          image: nicolargo/glances:4.5.10
           command:
           - /bin/sh
           - -c
