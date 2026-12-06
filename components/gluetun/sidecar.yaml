@@ -39,6 +39,7 @@ spec:
           capabilities:
             add:
               - NET_ADMIN
+              - NET_RAW
         volumeMounts:
         - name: config
           mountPath: /config
