@@ -29,7 +29,7 @@ spec:
       enableServiceLinks: false
       containers:
       - name: localplug
-        image: ghcr.io/innotechlabs01/localplug:beta-46559042977
+        image: ghcr.io/innotechlabs01/localplug:beta-47691727490
         imagePullPolicy: Always
         command:
         - node
