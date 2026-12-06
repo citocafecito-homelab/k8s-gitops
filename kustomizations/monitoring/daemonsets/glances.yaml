@@ -46,17 +46,12 @@ spec:
       containers:
         - name: glances
           image: nicolargo/glances:latest
-          env:
-          - name: GLANCES_OPT
-            value: "-w -C /etc/glances/glances.conf --disable-plugin processlist,containers,irq --fs-free-space"
-          - name: NODE_IP
-            valueFrom:
-              fieldRef:
-                fieldPath: status.hostIP
-          - name: NODE_NAME
-            valueFrom:
-              fieldRef:
-                fieldPath: spec.nodeName
+          command:
+          - /bin/sh
+          - -c
+          - |
+            export GLANCES_OUTPUTS__WEBUI_ALLOWED_HOSTS="localhost,127.0.0.1,${NODE_IP}"
+            exec glances -w -B 0.0.0.0 -C /etc/glances/glances.conf --disable-plugin processlist,containers,irq --fs-free-space
           ports:
             - containerPort: 61208
               hostPort: 61208
