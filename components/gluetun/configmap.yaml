@@ -10,7 +10,7 @@ metadata:
   name: vpn-config
 data:
   FIREWALL_OUTBOUND_SUBNETS: "192.168.1.0/24,10.244.0.0/16,10.96.0.0/12"
-  OPENVPN_PROTOCOL: "udp"
+  OPENVPN_PROTOCOL: "tcp"
   PORT_FORWARD_ONLY: "on"
   UPDATER_PERIOD: "24h"
   SERVER_REGIONS: "Netherlands,Denmark"
