@@ -13,8 +13,12 @@ data:
 
     [outputs]
     global_limits=TRUE
-    password="pbkdf2_sha256$600000$e5c275c03b1e4b5eaf14c95f31189f30$6b79d48dad9ce7073cae2b5da7f1efe96ffea0da115350122c85153a80bdd97e"
-
+    bind_address=0.0.0.0
+    username=citocafecito
+    password=pbkdf2_sha256$600000$e5c275c03b1e4b5eaf14c95f31189f30$6b79d48dad9ce7073cae2b5da7f1efe96ffea0da115350122c85153a80bdd97e
+    jwt_secret_key=6f4685ef783f0354582b6fbcf2d920e4dbb24855d6419f74ad96e9302ba5b5e5
+    # allowed_hosts=localhost,127.0.0.1,0.0.0.0
+    
     [webhooks]
     url=http://ntfy-proxy.core.svc.cluster.local/glances
     method=POST
@@ -43,8 +47,16 @@ spec:
         - name: glances
           image: nicolargo/glances:latest
           env:
-            - name: GLANCES_OPT
-              value: "-w -B 127.0.0.1 -C /etc/glances/glances.conf --disable-plugin processlist,containers,irq --fs-free-space"
+          - name: GLANCES_OPT
+            value: "-w -C /etc/glances/glances.conf --disable-plugin processlist,containers,irq --fs-free-space"
+          - name: NODE_IP
+            valueFrom:
+              fieldRef:
+                fieldPath: status.hostIP
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
           ports:
             - containerPort: 61208
               hostPort: 61208
