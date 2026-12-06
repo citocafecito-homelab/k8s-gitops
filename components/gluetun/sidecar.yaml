@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
       - name: gluetun
-        image: qmcgaw/gluetun:v3
+        image: qmcgaw/gluetun:v3.41.3
         imagePullPolicy: IfNotPresent
         env:
         - name: OPENVPN_USER
