@@ -13,6 +13,7 @@ data:
 
     [outputs]
     global_limits=TRUE
+    password="pbkdf2_sha256$600000$e5c275c03b1e4b5eaf14c95f31189f30$6b79d48dad9ce7073cae2b5da7f1efe96ffea0da115350122c85153a80bdd97e"
 
     [webhooks]
     url=http://ntfy-proxy.core.svc.cluster.local/glances
@@ -43,7 +44,7 @@ spec:
           image: nicolargo/glances:latest
           env:
             - name: GLANCES_OPT
-              value: "-w -B 0.0.0.0 -C /etc/glances/glances.conf --disable-plugin processlist,containers,irq --fs-free-space"
+              value: "-w -B 127.0.0.1 -C /etc/glances/glances.conf --disable-plugin processlist,containers,irq --fs-free-space"
           ports:
             - containerPort: 61208
               hostPort: 61208
