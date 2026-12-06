@@ -25,7 +25,7 @@ resources:
 - whisparr
 
 # Habiflix Stack
-- dispatcharr
+# - dispatcharr # (deprecated)
 - jellystat
 - jellyfin
 # - plex # (deprecated)
