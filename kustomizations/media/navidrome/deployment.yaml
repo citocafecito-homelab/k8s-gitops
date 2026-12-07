@@ -75,16 +75,15 @@ spec:
           mountPath: /data
         - name: music
           mountPath: /music
-          readOnly: true
         - name: hmanzur-playlists
           mountPath: /music/hmanzur/playlists/automated
           readOnly: false
         - name: shared-playlists
           mountPath: /music/hmanzur/playlists/smarts
           readOnly: false
-        # - name: jasa1999-playlists
-        #   mountPath: /music/jasa1999/playlists/automated
-        #   readOnly: false
+        - name: jasa1999-playlists
+          mountPath: /music/jasa1999/playlists/automated
+          readOnly: false
         - name: shared-playlists
           mountPath: /music/jasa1999/playlists/smarts
           readOnly: false
@@ -118,7 +117,7 @@ spec:
         configMap:
           name: shared-playlists
           defaultMode: 0444
-      # - name: jasa1999-playlists
-      #   configMap:
-      #     name: jasa1999-playlists
-      #     defaultMode: 0444
+      - name: jasa1999-playlists
+        configMap:
+          name: jasa1999-playlists
+          defaultMode: 0444
