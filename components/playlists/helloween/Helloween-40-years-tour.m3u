@@ -1,6 +1,8 @@
 #EXTM3U
 #PLAYLIST:Helloween - 40 Years Anniversary Tour (Complete Setlist)
 
+#EXTALBUMARTURL:https://raw.githubusercontent.com/citocafecito-homelab/navidrome-playlists/refs/heads/main/covers/helloween/Helloween-40-years-tour.webp
+
 #EXTINF:-1,March of Time
 /music/hmanzur/Helloween/(1988) Keeper of the Seven Keys, Part II/Helloween - Keeper of the Seven Keys, Part II - 08 - March of Time.flac
 

@@ -1,5 +1,6 @@
 #EXTM3U
 #PLAYLIST:Stratovarius - Live at Calle 13 Bar, Bogota
+#EXTALBUMARTURL:https://github.com/citocafecito-homelab/navidrome-playlists/blob/main/covers/stratovarius/Stratovarius-Calle-13-bar-bogota-colombia-2025.webp
 #COMMENT: Setlist Power Metal en Bogotá
 
 #EXTINF:-1,Forever Free
@@ -33,7 +34,7 @@
 /music/hmanzur/Stratovarius/(2022) Survive/Stratovarius - Survive - 01 - Survive.flac
 
 #EXTINF:-1,Visions (Southern Cross)
-/music/hmanzur/Stratovarius/(1997) Visions/Stratovarius - Visions - 10 - Visions (Southern Cross).flac
+/music/hmanzur/Stratovarius/(1997) Visions/Stratovarius - Visions - 10 - Visions Southern Cross.flac
 
 #EXTINF:-1,Forever
 /music/hmanzur/Stratovarius/(1996) Episode/Stratovarius - Episode - 12 - Forever.flac
