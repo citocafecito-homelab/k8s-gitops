@@ -6,8 +6,6 @@ data:
   TZ: "America/Bogota"
   WEBPASSWORD_FILE: "/vault/secrets/admin_password"
   DNSMASQ_LISTENING: "all"
-  FTLCONF_webserver_api_enabled: "true"
-  FTLCONF_webserver_api_password: ""
 
   FTLCONF_misc_etc_dnsmasq_d: "true"
   FTLCONF_dns_revServers: "true,192.168.1.0/24,192.168.1.1"
