@@ -15,7 +15,7 @@ spec:
       labels:
         app: ytdl-pot
     spec:
-      hostNetwork: false
+      hostNetwork: true
       automountServiceAccountToken: false
       affinity:
         nodeAffinity:
