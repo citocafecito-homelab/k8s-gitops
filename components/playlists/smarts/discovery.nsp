@@ -6,6 +6,25 @@
       "is": {
         "playCount": 0
       }
+    },
+    {
+      "any": [
+        {
+          "is": {
+            "loved": true
+          }
+        },
+        {
+          "is": {
+            "albumloved": true
+          }
+        },
+        {
+          "is": {
+            "artistloved": true
+          }
+        }
+      ]
     }
   ],
   "sort": "random",

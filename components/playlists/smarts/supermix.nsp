@@ -1,20 +1,21 @@
 {
   "name": "Super Mix",
   "comment": "Favoritos y canciones con rating alto en orden aleatorio",
-  "all": [
+  "any": [
     {
-      "any": [
-        {
-          "is": {
-            "loved": true
-          }
-        },
-        {
-          "gt": {
-            "rating": 3
-          }
-        }
-      ]
+      "is": {
+        "loved": true
+      }
+    },
+    {
+      "is": {
+        "albumloved": true
+      }
+    },
+    {
+      "is": {
+        "artistloved": true
+      }
     }
   ],
   "sort": "random",

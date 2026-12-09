@@ -1,11 +1,25 @@
 {
   "name": "Favoritos olvidados",
-  "comment": "Favoritos que hace rato no esuchas",
+  "comment": "Favoritos que hace rato no esuchas en los últimos 60 días",
   "all": [
     {
-      "is": {
-        "loved": true
-      }
+      "any": [
+        {
+          "is": {
+            "loved": true
+          }
+        },
+        {
+          "is": {
+            "albumloved": true
+          }
+        },
+        {
+          "is": {
+            "artistloved": true
+          }
+        }
+      ]
     },
     {
       "notInTheLast": {

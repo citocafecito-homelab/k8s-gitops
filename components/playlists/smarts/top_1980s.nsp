@@ -9,8 +9,13 @@
           }
         },
         {
-          "gt": {
-            "rating": 3
+          "is": {
+            "albumloved": true
+          }
+        },
+        {
+          "is": {
+            "artistloved": true
           }
         }
       ]
@@ -25,5 +30,5 @@
     }
   ],
   "sort": "random",
-  "limit": 50
+  "limit": 300
 }

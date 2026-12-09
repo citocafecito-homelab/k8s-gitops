@@ -1,22 +1,51 @@
 {
   "name": "Super Super Mix",
-  "comment": "Tus canciones más quemadas y top ratings",
+  "comment": "Favoritos o canciones muy escuchadas con buena valoración",
   "all": [
     {
       "any": [
         {
+          "is": {
+            "loved": true
+          }
+        },
+        {
+          "is": {
+            "albumloved": true
+          }
+        },
+        {
+          "is": {
+            "artistloved": true
+          }
+        }
+      ]
+    },
+    {
+      "any": [
+        {
           "gt": {
-            "rating": 4
+            "rating": 3
           }
         },
         {
           "gt": {
-            "playCount": 10
+            "albumrating": 3
+          }
+        },
+        {
+          "gt": {
+            "artistrating": 3
+          }
+        },
+        {
+          "gt": {
+            "playcount": 10
           }
         }
       ]
     }
   ],
   "sort": "random",
-  "limit": 150
+  "limit": 300
 }
