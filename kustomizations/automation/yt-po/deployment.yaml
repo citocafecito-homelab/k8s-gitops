@@ -54,7 +54,7 @@ spec:
 
       # Generador POT
       - name: generator
-        image: brainicism/bgutil-ytdlp-pot-provider:latest
+        image: brainicism/bgutil-ytdlp-pot-provider:2.0.2
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
