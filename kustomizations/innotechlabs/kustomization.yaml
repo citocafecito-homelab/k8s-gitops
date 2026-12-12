@@ -4,5 +4,6 @@ kind: Kustomization
 resources:
 - sa.yaml
 - local-plug
+- mr-training
 
 namespace: innotechlabs

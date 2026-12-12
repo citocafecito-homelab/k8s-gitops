@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config
+  namespace: innotechlabs
+data:
+  LOG_LEVEL: "error"
+
+  # Application configuration
+  ENV_FILE: "/vault/secrets/environment.env"
+  APP_ENV: "qa"
+  APP_PORT: "9090"
+  APP_URL: "https://mr-training-git-qa-innotechlabs-projects.vercel.app/"
+  CORS_ORIGINS: "https://localplug.citocafecito.work/"
+  
+  # Redis configuration
+  REDIS_URL: "redis://mr-training:6379"
+  
+  # User and group configuration
+  GUID: "1000"
+  UID: "1000"
+---
