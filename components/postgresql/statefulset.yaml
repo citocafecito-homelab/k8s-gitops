@@ -19,9 +19,9 @@ spec:
         vault.hashicorp.com/role: "vault"
         vault.hashicorp.com/agent-requests-cpu: "10m"
         vault.hashicorp.com/agent-requests-mem: "32Mi"
-        vault.hashicorp.com/agent-inject-secret-database: "secret/data/placeholder"
+        vault.hashicorp.com/agent-inject-secret-database: "secret/data/postgresql"
         vault.hashicorp.com/agent-inject-template-database: |
-          {{- with secret "secret/data/placeholder" -}}
+          {{- with secret "secret/data/postgresql" -}}
           {{ .Data.data.DATABASE_NAME | writeToFile "/vault/secrets/database" "vault" "vault" "0644" }}
           {{ .Data.data.DATABASE_USERNAME | writeToFile "/vault/secrets/username" "vault" "vault" "0644" }}
           {{ .Data.data.DATABASE_PASSWORD | writeToFile "/vault/secrets/password" "vault" "vault" "0644" }}
