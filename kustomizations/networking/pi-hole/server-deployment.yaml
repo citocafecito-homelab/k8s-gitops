@@ -46,22 +46,6 @@ spec:
             name: pihole-global
         - configMapRef:
             name: pihole-primary
-        ports:
-        - name: dhcp
-          containerPort: 67
-          protocol: UDP
-        - name: dns-tcp
-          containerPort: 53
-          protocol: TCP
-        - name: dns-udp
-          containerPort: 53
-          protocol: UDP
-        - name: dhcp
-          containerPort: 67
-          protocol: UDP
-        - name: dhcpv6
-          containerPort: 547
-          protocol: UDP
         resources:
           requests:
             cpu: "10m"

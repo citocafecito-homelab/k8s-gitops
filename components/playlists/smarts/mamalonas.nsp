@@ -1,14 +1,51 @@
 {
-  "name": "Mamalonas Mood Stricto",
+  "name": "Mamalonas",
   "all": [
     {
       "any": [
-        { "contains": { "grouping": "Mamalona" } },
-        { "contains": { "mood": "Mamalona" } },
-        { "all": [
-          { "lt": { "bpm": 100 } },
-          { "gt": { "bpm": 1 } }
-        ]}
+        {
+          "contains": {
+            "grouping": "Mamalona"
+          }
+        },
+        {
+          "contains": {
+            "mood": "Mamalona"
+          }
+        },
+        {
+          "all": [
+            {
+              "lt": {
+                "bpm": 100
+              }
+            },
+            {
+              "gt": {
+                "bpm": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "is": {
+            "loved": true
+          }
+        },
+        {
+          "is": {
+            "albumloved": true
+          }
+        },
+        {
+          "is": {
+            "artistloved": true
+          }
+        }
       ]
     }
   ],

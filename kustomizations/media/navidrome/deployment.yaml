@@ -26,7 +26,11 @@ spec:
           - sh
           - -c
           - |
-            mkdir -p /music/jasa1999/playlists
+            mkdir -p /music/jasa1999/playlists/automated
+            mkdir -p /music/jasa1999/playlists/smarts
+
+            mkdir -p /music/hmanzur/playlists/automated
+            mkdir -p /music/hmanzur/playlists/smarts
         securityContext:
           runAsUser: 1000
           runAsGroup: 1000
@@ -71,12 +75,17 @@ spec:
           mountPath: /data
         - name: music
           mountPath: /music
-          readOnly: true
         - name: hmanzur-playlists
-          mountPath: /music/hmanzur/playlists
+          mountPath: /music/hmanzur/playlists/automated
+          readOnly: false
+        - name: shared-playlists
+          mountPath: /music/hmanzur/playlists/smarts
           readOnly: false
         - name: jasa1999-playlists
-          mountPath: /music/jasa1999/playlists
+          mountPath: /music/jasa1999/playlists/automated
+          readOnly: false
+        - name: shared-playlists
+          mountPath: /music/jasa1999/playlists/smarts
           readOnly: false
       nodeSelector:
         kubernetes.io/hostname: catimore
@@ -103,6 +112,12 @@ spec:
       - name: hmanzur-playlists
         configMap:
           name: hmanzur-playlists
+          defaultMode: 0444
+      - name: shared-playlists
+        configMap:
+          name: shared-playlists
+          defaultMode: 0444
       - name: jasa1999-playlists
         configMap:
           name: jasa1999-playlists
+          defaultMode: 0444

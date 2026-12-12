@@ -1,3 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: glances-config
+data:
+  glances.conf: |
+    [global]
+    check_interval=60
+
+    [network]
+    # Ignorar interfaces virtuales de Kubernetes que rompen la API
+    hide=lo,veth.*,cni.*,flannel.*,calico.*,tun.*
+
+    [outputs]
+    global_limits=TRUE
+    bind_address=0.0.0.0
+    username=citocafecito
+    password=pbkdf2_sha256$600000$e5c275c03b1e4b5eaf14c95f31189f30$6b79d48dad9ce7073cae2b5da7f1efe96ffea0da115350122c85153a80bdd97e
+    jwt_secret_key=6f4685ef783f0354582b6fbcf2d920e4dbb24855d6419f74ad96e9302ba5b5e5
+    # allowed_hosts=localhost,127.0.0.1,0.0.0.0
+    
+    [webhooks]
+    url=http://ntfy-proxy.core.svc.cluster.local/glances
+    method=POST
+    headers=Title:Alerta de Sistema en Glances,Tags:warning
+    body={"topic": "glances", "title": "Glances {{type}} en {{hostname}}", "message": "El recurso {{plugin}} superó el límite: {{msg}}", "tags": ["warning"]}
+---
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -12,57 +39,45 @@ spec:
       labels:
         app: glances
         app.kubernetes.io/name: glances
-      annotations:
-        vault.hashicorp.com/agent-inject: "true"
-        vault.hashicorp.com/role: "vault"
-        vault.hashicorp.com/agent-inject-secret-glances.conf: "secret/data/ntfy"
-        vault.hashicorp.com/agent-inject-template-glances.conf: |
-          {{- with secret "secret/data/ntfy" -}}
-          [global]
-          check_interval=60
-
-          [network]
-          # Ignorar interfaces virtuales de Kubernetes que rompen la API
-          hide=lo,veth.*,cni.*,flannel.*,calico.*,tun.*
-
-          [outputs]
-          global_limits=TRUE
-
-          [webhooks]
-          url=http://ntfy.core.svc.cluster.local/glances
-          method=POST
-          headers=Title:Alerta de Sistema en Glances,Tags:warning,Authorization: Bearer {{ .Data.data.ADMIN_TOKEN }}
-          body={"topic": "glances", "title": "Glances {{ "{{type}}" }} en {{ "{{hostname}}" }}", "message": "El recurso {{ "{{plugin}}" }} superó el límite: {{ "{{msg}}" }}", "tags": ["warning"]}
-          {{- end -}}
     spec:
       hostPID: true
       hostNetwork: true
       dnsPolicy: ClusterFirstWithHostNet
       containers:
-      - name: glances
-        image: nicolargo/glances:latest
-        env:
-        - name: GLANCES_OPT
-          value: "-w -B 0.0.0.0 -C /vault/secrets/glances.conf --disable-plugin processlist,docker,containers,irq --fs-free-space"
-        ports:
-        - containerPort: 61208
-          hostPort: 61208
-        resources:
-          requests:
-            cpu: 100m
-            memory: 32Mi
-          limits:
-            cpu: 500m
-            memory: 256Mi
-        volumeMounts:
-        - name: host-root
-          mountPath: /host
-          readOnly: true
+        - name: glances
+          image: nicolargo/glances:4.5.10
+          command:
+          - /bin/sh
+          - -c
+          - |
+            export GLANCES_OUTPUTS__WEBUI_ALLOWED_HOSTS="localhost,127.0.0.1,${NODE_IP}"
+            exec glances -w -B 0.0.0.0 -C /etc/glances/glances.conf --disable-plugin processlist,containers,irq --fs-free-space
+          ports:
+            - containerPort: 61208
+              hostPort: 61208
+          resources:
+            requests:
+              cpu: 100m
+              memory: 32Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: host-root
+              mountPath: /host
+              readOnly: true
+            - name: glances-config
+              mountPath: /etc/glances/glances.conf
+              subPath: glances.conf
+              readOnly: true
       tolerations:
-      - key: node-role.kubernetes.io/control-plane
-        operator: Exists
-        effect: NoSchedule
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
       volumes:
         - name: host-root
           hostPath:
             path: /
+        - name: glances-config
+          configMap:
+            name: glances-config

@@ -32,8 +32,8 @@ spec:
           mountPath: /tmp/config
       containers:
       - name: music-assistant
-        image: ghcr.io/music-assistant/server:beta
-        imagePullPolicy: Always
+        image: ghcr.io/music-assistant/server:2.10
+        # imagePullPolicy: IfNoExists
         command: ["sh", "-c"]
         args:
         - |

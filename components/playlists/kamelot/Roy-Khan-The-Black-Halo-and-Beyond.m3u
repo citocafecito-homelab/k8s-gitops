@@ -1,0 +1,69 @@
+
+#EXTM3U
+#PLAYLIST:Kamelot - The Black Halo and Beyond Tour 2026
+#EXTALBUMARTURL:https://github.com/citocafecito-homelab/navidrome-playlists/blob/main/covers/kamelot/Roy-Khan-The-Black-Halo-and-Beyond.webp?raw=true
+#COMMENT: Setlist especial basado en los clásicos de la era Roy Khan
+#COMMENT: The Black Halo and Beyond Tour 2026
+#COMMENT: Bogotá, Colombia / Quito, Ecuador
+#COMMENT: 13 tracks | Studio Album Collection
+#COMMENT: Audio local organizado por año de lanzamiento, álbum y número de pista
+
+# ============================================================
+# --- ACT I : THE BLACK HALO ---
+# ============================================================
+
+#EXTINF:-1,Kamelot - When the Lights Are Down
+/music/hmanzur/Kamelot/(2005) The Black Halo/Kamelot - The Black Halo - 02 - When the Lights Are Down.flac
+
+#EXTINF:-1,Kamelot - Soul Society
+/music/hmanzur/Kamelot/(2005) The Black Halo/Kamelot - The Black Halo - 04 - Soul Society.flac
+
+#EXTINF:-1,Kamelot - Moonlight
+/music/hmanzur/Kamelot/(2005) The Black Halo/Kamelot - The Black Halo - 08 - Moonlight.flac
+
+# ============================================================
+# --- ACT II : EPICA & THE DARK CHAPTER ---
+# ============================================================
+
+#EXTINF:-1,Kamelot - Center of the Universe
+/music/hmanzur/Kamelot/(2003) Epica/Kamelot - Epica - 02 - Center of the Universe.flac
+
+#EXTINF:-1,Kamelot - Abandoned
+/music/hmanzur/Kamelot/(2005) The Black Halo/Kamelot - The Black Halo - 06 - Abandoned.flac
+
+#EXTINF:-1,Kamelot - The Haunting (Somewhere in Time)
+/music/hmanzur/Kamelot/(2005) The Black Halo/Kamelot - The Black Halo - 03 - The Haunting Somewhere in Time.flac
+
+#EXTINF:-1,Kamelot - Rule the World
+/music/hmanzur/Kamelot/(2007) Ghost Opera/Kamelot - Ghost Opera - 02 - Rule the World.flac
+
+# ============================================================
+# --- ACT III : THE EPIC & THE LEGEND ---
+# ============================================================
+
+#EXTINF:-1,Kamelot - Memento Mori
+/music/hmanzur/Kamelot/(2005) The Black Halo/Kamelot - The Black Halo - 12 - Memento Mori.flac
+
+#EXTINF:-1,Kamelot - Karma
+/music/hmanzur/Kamelot/(2001) Karma/Kamelot - Karma - 06 - Karma.flac
+
+#EXTINF:-1,Kamelot - Forever
+/music/hmanzur/Kamelot/(2001) Karma/Kamelot - Karma - 02 - Forever.flac
+
+#EXTINF:-1,Kamelot - Ghost Opera
+/music/hmanzur/Kamelot/(2007) Ghost Opera/Kamelot - Ghost Opera - 03 - Ghost Opera.flac
+
+# ============================================================
+# --- ENCORE : THE FINAL CHAPTER ---
+# ============================================================
+
+#EXTINF:-1,Kamelot - Epilogue
+/music/hmanzur/Kamelot/(2005) The Black Halo/Kamelot - The Black Halo - 15 - Epilogue.flac
+
+#EXTINF:-1,Kamelot - March of Mephisto
+/music/hmanzur/Kamelot/(2005) The Black Halo/Kamelot - The Black Halo - 01 - March of Mephisto.flac
+
+# ============================================================
+# END OF PLAYLIST
+# KAMELOT - THE BLACK HALO AND BEYOND TOUR 2026
+# ============================================================
