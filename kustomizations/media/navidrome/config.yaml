@@ -16,6 +16,10 @@ data:
   ND_ENABLEREPLAYGAIN: "true"
   ND_TRANSCODINGCACHESIZE: "10GB"
 
+  # --- Covers Animados ---
+  ND_MAXIMAGESIZE: "2048MB"
+  ND_COVERARTPRIORITY: "cover.*, front.*, embedded, external"
+
   # --- Biblioteca y Escaneo ---
   ND_MUSICFOLDER: "/music/hmanzur"
   ND_AUTOIMPORTPLAYLISTS: "true"
