@@ -26,21 +26,14 @@ spec:
           - sh
           - -c
           - |
-            #!/bin/bash
+            set -e
 
-            USUARIOS=(
-                jasa1999
-                hmanzur
-                dennys
-                gysleine
-            )
+            for usuario in jasa1999 hmanzur dennys gysleine; do
+              BASE="/music/$usuario/playlists"
 
-            for usuario in "${USUARIOS[@]}"; do
-                BASE="/music/$usuario/playlists"
+              mkdir -p "$BASE/automated" "$BASE/smarts"
 
-                mkdir -p "$BASE/automated" "$BASE/smarts"
-
-                echo "Directorios creados para: $usuario"
+              echo "Directorios creados para: $usuario"
             done
 
             echo "Proceso finalizado."

@@ -19,7 +19,8 @@ configMapGenerator:
       - smarts/top_2020s.nsp
 
   - name: jasa1999-playlists
-    files: []
+    files: 
+      - smarts/salsa_merengue.nsp
 
   - name: dennys-playlists
     files: 

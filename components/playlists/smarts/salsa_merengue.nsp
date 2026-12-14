@@ -1,18 +1,20 @@
 {
-  "name": "Salsa - Merengue",
-  "comment": "Selección de canciones de Salsa y Merengue",
+  "name": "Salsa - Merengue Mix",
+  "comment": "Selección de clásicos de Salsa y Merengue",
   "rules": {
     "any": [
       {
-        "genre": "is",
-        "value": "Salsa"
+        "contains": {
+          "genre": "Merengue"
+        }
       },
       {
-        "genre": "is",
-        "value": "Merengue"
+        "contains": {
+          "genre": "Salsa"
+        }
       }
-    ]
-  },
-  "sort": "random",
-  "order": "ascending"
+    ],
+    "sort": "random",
+    "limitPercent": 50
+  }
 }
