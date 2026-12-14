@@ -26,11 +26,24 @@ spec:
           - sh
           - -c
           - |
-            mkdir -p /music/jasa1999/playlists/automated
-            mkdir -p /music/jasa1999/playlists/smarts
+            #!/bin/bash
 
-            mkdir -p /music/hmanzur/playlists/automated
-            mkdir -p /music/hmanzur/playlists/smarts
+            USUARIOS=(
+                jasa1999
+                hmanzur
+                dennys
+                gysleine
+            )
+
+            for usuario in "${USUARIOS[@]}"; do
+                BASE="/music/$usuario/playlists"
+
+                mkdir -p "$BASE/automated" "$BASE/smarts"
+
+                echo "Directorios creados para: $usuario"
+            done
+
+            echo "Proceso finalizado."
         securityContext:
           runAsUser: 1000
           runAsGroup: 1000
@@ -87,6 +100,9 @@ spec:
         - name: shared-playlists
           mountPath: /music/jasa1999/playlists/smarts
           readOnly: false
+        - name: dennys-playlists
+          mountPath: /music/dennys/playlists/smarts
+          readOnly: false
       nodeSelector:
         kubernetes.io/hostname: catimore
       securityContext:
@@ -120,4 +136,8 @@ spec:
       - name: jasa1999-playlists
         configMap:
           name: jasa1999-playlists
+          defaultMode: 0444
+      - name: dennys-playlists
+        configMap:
+          name: dennys-playlists
           defaultMode: 0444
