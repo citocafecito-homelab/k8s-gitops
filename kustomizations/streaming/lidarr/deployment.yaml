@@ -53,6 +53,8 @@ spec:
           timeoutSeconds: 5
           failureThreshold: 3
         volumeMounts:
+        - name: yt-dlp
+          mountPath: /opt/yt-dlp
         - name: config
           mountPath: /config
         - name: scripts
@@ -72,6 +74,10 @@ spec:
       - name: downloads
         persistentVolumeClaim:
           claimName: downloads-pvc
+      - name: yt-dlp
+        image:
+          reference: docker.io/tnk4on/yt-dlp:latest
+          pullPolicy: Always
       - name: config
         hostPath:
           path: /mnt/lidarr
