@@ -53,6 +53,8 @@ spec:
           timeoutSeconds: 5
           failureThreshold: 3
         volumeMounts:
+        - name: yt-dlp
+          mountPath: /yt-dlp
         - name: config
           mountPath: /config
         - name: scripts
@@ -69,6 +71,10 @@ spec:
       securityContext:
         fsGroup: 1000
       volumes:
+      - name: yt-dlp
+        image:
+          reference: ghcr.io/jim60105/yt-dlp:latest
+          pullPolicy: IfNotPresent
       - name: downloads
         persistentVolumeClaim:
           claimName: downloads-pvc
