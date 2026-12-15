@@ -64,7 +64,7 @@ spec:
         - name: thunderflix
           mountPath: /media/thunderflix
       nodeSelector:
-        kubernetes.io/hostname: castillo
+        kubernetes.io/hostname: catimore
       securityContext:
         fsGroup: 1000
       volumes:
