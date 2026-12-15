@@ -5,8 +5,11 @@ generatorOptions:
   disableNameSuffixHash: true
 
 configMapGenerator:
-  - name: shared-playlists
+  - name: hmanzur-playlists
     files:
+      #
+      # Smart Playlists
+      #
       - smarts/supermix.nsp
       - smarts/supersupermix.nsp
       - smarts/mamalonas.nsp
@@ -17,17 +20,9 @@ configMapGenerator:
       - smarts/top_2000s.nsp
       - smarts/top_2010s.nsp
       - smarts/top_2020s.nsp
-
-  - name: jasa1999-playlists
-    files: 
-      - smarts/salsa_merengue.nsp
-
-  - name: dennys-playlists
-    files: 
-      - smarts/salsa_merengue.nsp
-
-  - name: hmanzur-playlists
-    files:
+      #
+      # Automated Playlists
+      #
       # Angra
       - angra/Angra-Temple-of-Shadows-20th-Anniversary-Tour.m3u
       - angra/Angra-The-Cycles-of-Rebirth.m3u
@@ -62,3 +57,12 @@ configMapGenerator:
       # - stratovarius/Stratovarius-Melodic-Ballads.webp
 
       - stratovarius/Stratovarius-Rock-Al-Parque-30th.m3u
+      # - stratovarius/Stratovarius-Rock-Al-Parque-30th.webp
+
+  - name: jasa1999-playlists
+    files:
+      - smarts/supermix.nsp
+      - smarts/supersupermix.nsp
+      - smarts/forgotten.nsp
+      - smarts/discovery.nsp
+      - smarts/salsa_merengue.nsp

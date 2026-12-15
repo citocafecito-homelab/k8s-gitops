@@ -81,20 +81,15 @@ spec:
           mountPath: /data
         - name: music
           mountPath: /music
+
+        # Hmanzur Playlists
         - name: hmanzur-playlists
-          mountPath: /music/hmanzur/playlists/automated
+          mountPath: /music/hmanzur/playlists
           readOnly: false
-        - name: shared-playlists
-          mountPath: /music/hmanzur/playlists/smarts
-          readOnly: false
+        
+        # Jasa1999 Playlists
         - name: jasa1999-playlists
-          mountPath: /music/jasa1999/playlists/automated
-          readOnly: false
-        - name: shared-playlists
-          mountPath: /music/jasa1999/playlists/smarts
-          readOnly: false
-        - name: dennys-playlists
-          mountPath: /music/dennys/playlists/smarts
+          mountPath: /music/jasa1999/playlists
           readOnly: false
       nodeSelector:
         kubernetes.io/hostname: catimore
@@ -122,15 +117,7 @@ spec:
         configMap:
           name: hmanzur-playlists
           defaultMode: 0444
-      - name: shared-playlists
-        configMap:
-          name: shared-playlists
-          defaultMode: 0444
       - name: jasa1999-playlists
         configMap:
           name: jasa1999-playlists
-          defaultMode: 0444
-      - name: dennys-playlists
-        configMap:
-          name: dennys-playlists
           defaultMode: 0444
