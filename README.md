@@ -56,3 +56,11 @@ If you’re reviewing this repo to learn:
 - Layer separation: Note how each application has its own namespace or folder with constrained resources (HPA/VPA).
 - Persistence: Decoupled PersistentVolumeClaims are used to ensure data survives pod restarts.
 - Secrets: You won’t find passwords here. The use of Sealed Secrets or injection via Vault/Infisical is recommended.
+
+## LLM Inference
+
+Nodes with IA must be labeled with `llm-lab/inference` as `true`.
+
+```console
+kubectl label node castillo llm-lab/inference=true --overwrite
+```

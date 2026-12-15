@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: engine
+spec:
+  selector:
+    matchLabels:
+      app: eddie-engine
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app: eddie-engine
+    spec:
+      nodeSelector:
+        llm-lab/inference: 'true'
+      terminationGracePeriodSeconds: 60
+      initContainers:
+        - name: download-model
+          image: curlimages/curl:latest
+          command: ['/bin/sh', '-ec']
+          args:
+            - |
+              curl --fail --location --retry 5 --retry-delay 3 \
+                --output /models/model.gguf.tmp \
+                https://huggingface.co/bartowski/Qwen_Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf
+              mv /models/model.gguf.tmp /models/model.gguf
+          volumeMounts:
+            - name: model
+              mountPath: /models
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+      containers:
+        - name: ollama
+          image: ghcr.io/ggml-org/llama.cpp:server-b13258
+          args:
+            - --model
+            - /models/model.gguf
+            - --alias
+            - eddie
+            - --host
+            - 0.0.0.0
+            - --port
+            - '8080'
+            - --threads
+            - '4'
+            - --ctx-size
+            - '4096'
+            - --parallel
+            - '1'
+            - --cache-ram
+            - '256'
+            - --metrics
+            - --jinja
+            - --n-gpu-layers
+            - '0'
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            - name: model
+              mountPath: /models
+              readOnly: true
+            - name: prompt
+              mountPath: /etc/eddie
+              readOnly: true
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            failureThreshold: 120
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 20
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: '1'
+              memory: 1200Mi
+            limits:
+              memory: 3Gi
+      volumes:
+        - name: model
+          emptyDir:
+            sizeLimit: 2Gi
+        - name: prompt
+          configMap:
+            name: eddie-prompt
