@@ -56,13 +56,13 @@ spec:
             - --port
             - '8080'
             - --threads
-            - '4'
+            - '6'
             - --ctx-size
             - '8192'
             - --parallel
-            - '1'
+            - '2'
             - --cache-ram
-            - '256'
+            - '512'
             - --metrics
             - --jinja
           ports:
@@ -95,10 +95,10 @@ spec:
             failureThreshold: 6
           resources:
             requests:
-              cpu: '1'
-              memory: 1200Mi
+              cpu: 2
+              memory: 2Gi
             limits:
-              memory: 3Gi
+              memory: 4Gi
       volumes:
         - name: model
           emptyDir:
