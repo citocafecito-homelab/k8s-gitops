@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stt
+spec:
+  replicas: 1
+  selector:
+    matchLabels: 
+      app: stt
+  template:
+    metadata:
+      labels: 
+        app: stt
+    spec:
+      containers:
+        - name: stt
+          image: rhasspy/wyoming-whisper:3.12.0
+          args: ['--model', 'tiny-int8', '--language', 'es']
+          ports:
+            - name: wyoming
+              containerPort: 10300
+              protocol: TCP
+          startupProbe:
+            tcpSocket:
+              port: wyoming
+            periodSeconds: 10
+            failureThreshold: 120
+          readinessProbe:
+            tcpSocket:
+              port: wyoming
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests: 
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          emptyDir:
+            sizeLimit: 3Gi

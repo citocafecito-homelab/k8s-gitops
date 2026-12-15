@@ -1,15 +1,17 @@
 apiVersion: apps/v1
-kind: DaemonSet
+kind: Deployment
 metadata:
   name: engine
 spec:
+  replicas: 1
   selector:
     matchLabels:
       app: eddie-engine
-  updateStrategy:
+  strategy:
     type: RollingUpdate
     rollingUpdate:
       maxUnavailable: 1
+      maxSurge: 0
   template:
     metadata:
       labels:
@@ -26,7 +28,11 @@ spec:
             - |
               curl --fail --location --retry 5 --retry-delay 3 \
                 --output /models/model.gguf.tmp \
-                https://huggingface.co/bartowski/Qwen_Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf
+                https://huggingface.co/SandLogicTechnologies/Qwen3-GGUF/resolve/main/Qwen_Qwen3-0.6B-Q4_K_M.gguf
+
+              echo "9acfc1e001311f34b4252001b626f2e466d592a42065f66571bff3790d4e1b14  /models/model.gguf.tmp" \
+                | sha256sum -c -
+
               mv /models/model.gguf.tmp /models/model.gguf
           volumeMounts:
             - name: model
@@ -52,15 +58,13 @@ spec:
             - --threads
             - '4'
             - --ctx-size
-            - '4096'
+            - '8192'
             - --parallel
             - '1'
             - --cache-ram
             - '256'
             - --metrics
             - --jinja
-            - --n-gpu-layers
-            - '0'
           ports:
             - name: http
               containerPort: 8080
@@ -72,15 +76,21 @@ spec:
               mountPath: /etc/eddie
               readOnly: true
           startupProbe:
-            httpGet: {path: /health, port: http}
+            httpGet:
+              path: /health
+              port: http
             periodSeconds: 5
             failureThreshold: 120
           readinessProbe:
-            httpGet: {path: /health, port: http}
+            httpGet:
+              path: /health
+              port: http
             periodSeconds: 5
             failureThreshold: 3
           livenessProbe:
-            httpGet: {path: /health, port: http}
+            httpGet:
+              path: /health
+              port: http
             periodSeconds: 20
             failureThreshold: 6
           resources:

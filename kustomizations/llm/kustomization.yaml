@@ -5,3 +5,4 @@ namespace: llm
 resources:
   - namespace.yaml
   - eddie
+  - citocafecito
