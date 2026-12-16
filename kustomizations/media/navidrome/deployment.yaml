@@ -87,7 +87,7 @@ spec:
           mountPath: /music/hmanzur/playlists
           readOnly: false
         
-        # Jasa1999 Playlists
+        # jasa1999 Playlists
         - name: jasa1999-playlists
           mountPath: /music/jasa1999/playlists
           readOnly: false
