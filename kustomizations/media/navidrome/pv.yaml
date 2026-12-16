@@ -37,7 +37,7 @@ spec:
   accessModes:
     - ReadWriteMany
   hostPath:
-    path: /media/music
+    path: /mnt/music
   persistentVolumeReclaimPolicy: Retain
   storageClassName: ""
   volumeMode: Filesystem
