@@ -92,7 +92,7 @@ spec:
           mountPath: /music/jasa1999/playlists
           readOnly: false
       nodeSelector:
-        kubernetes.io/hostname: catimore
+        kubernetes.io/hostname: castillo
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
