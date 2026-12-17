@@ -36,7 +36,7 @@ spec:
       volumes:
       - name: music
         hostPath:
-          path: /media/music
+          path: /media/multimedia2/music
           type: Directory
 ---
 apiVersion: v1

@@ -102,11 +102,8 @@ spec:
           subPath: livetv.xml
         - name: media
           mountPath: /media
-        # - name: music
-        #   mountPath: /music
-        # - name: playlists
-        #   mountPath: /music/playlists
-        #   readOnly: true
+        - name: music
+          mountPath: /music
       nodeSelector:
         kubernetes.io/hostname: castillo
       securityContext:
@@ -137,10 +134,7 @@ spec:
         hostPath:
           path: /media
           type: DirectoryOrCreate
-      # - name: music
-      #   nfs:
-      #     server: 192.168.1.13
-      #     path: /media/music
-      # - name: playlists
-      #   configMap:
-      #     name: shared-playlists
+      - name: music
+        hostPath:
+          path: /media/multimedia2/music
+          type: Directory

@@ -57,7 +57,7 @@ spec:
       volumes:
       - name: music
         hostPath:
-          path: /media/music
+          path: /media/multimedia2/music
           type: DirectoryOrCreate
       - name: config
         hostPath:
