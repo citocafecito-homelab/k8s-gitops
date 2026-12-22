@@ -13,8 +13,12 @@ data:
   APP_URL: "https://mr-training-git-qa-innotechlabs-projects.vercel.app/"
   CORS_ORIGINS: "https://mr-training.vercel.app,https://mr-training-git-qa-innotechlabs-projects.vercel.app,https://localplug.citocafecito.work"
 
+  # Firebase Auth (mobile) + background workers
+  FIREBASE_PROJECT_ID: "mr-training-deploy"
+  EMBEDDED_WORKER: "true"
+
   # Redis configuration
-  REDIS_URL: "redis://mr-training:6379"
+  REDIS_URL: "redis://mr-training-valkey:6379"
 
   # User and group configuration
   GUID: "1000"
