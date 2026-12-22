@@ -104,9 +104,6 @@ spec:
           mountPath: /media
         - name: music
           mountPath: /music
-        - name: playlists
-          mountPath: /music/playlists
-          readOnly: true
       nodeSelector:
         kubernetes.io/hostname: castillo
       securityContext:
@@ -138,9 +135,6 @@ spec:
           path: /media
           type: DirectoryOrCreate
       - name: music
-        nfs:
-          server: 192.168.1.13
-          path: /media/music
-      - name: playlists
-        configMap:
-          name: shared-playlists
+        hostPath:
+          path: /media/multimedia2/music
+          type: Directory

@@ -4,71 +4,12 @@ kind: Kustomization
 generatorOptions:
   disableNameSuffixHash: true
 
-# configMapGenerator:
-#   - name: shared-playlists
-#     files: &smart_playlists
-#       - smarts/supermix.nsp
-#       - smarts/supersupermix.nsp
-#       - smarts/mamalonas.nsp
-#       - smarts/forgotten.nsp
-#       - smarts/discovery.nsp
-#       - smarts/top_1980s.nsp
-#       - smarts/top_1990s.nsp
-#       - smarts/top_2000s.nsp
-#       - smarts/top_2010s.nsp
-#       - smarts/top_2020s.nsp
-
-#   - name: hmanzur-playlists
-#     files: *smart_playlists
-
-#   - name: jasa1999-playlists
-#     files: *smart_playlists
-
-#   # 2. Playlists de Habi -> Se mezclan en hmanzur y en shared
-#   - name: hmanzur-playlists
-#     behavior: merge
-#     files: &hmanzur_playlists
-#       # Angra
-#       - angra/Angra-Temple-of-Shadows-20th-Anniversary-Tour.m3u
-#       - angra/Angra-The-Cycles-of-Rebirth.m3u
-#       - angra/Angra-The-Favorites-Anthology.m3u
-      
-#       # Helloween
-#       - helloween/Helloween-40-years-tour.m3u
-#       - helloween/Helloween-40-years-tour.webp
-      
-#       # Iron Maiden
-#       - iron-maiden/Iron-Maiden-Future-Past-Tour.m3u
-#       - iron-maiden/Iron-Maiden-Future-Past-Tour.webp
-
-#       - iron-maiden/Iron-Maiden-Run-For-Your-Lives.m3u
-#       - iron-maiden/Iron-Maiden-Run-For-Your-Lives.webp
-      
-#       - iron-maiden/Iron-Maiden-The-Heritage-of-the-Beast.m3u
-#       - iron-maiden/Iron-Maiden-The-Heritage-of-the-Beast.webp
-      
-#       # Kamelot
-#       - kamelot/Roy-Khan-The-Black-Halo-and-Beyond.m3u
-#       - kamelot/Roy-Khan-The-Black-Halo-and-Beyond.webp
-      
-#       # Stratovarius
-#       - stratovarius/Stratovarius-Best-Of.m3u
-#       - stratovarius/Stratovarius-Best-Of.webp
-
-#       - stratovarius/Stratovarius-Calle-13-bar-bogota-colombia-2025.m3u
-#       - stratovarius/Stratovarius-Calle-13-bar-bogota-colombia-2025.webp
-      
-#       - stratovarius/Stratovarius-Melodic-Ballads.m3u
-#       - stratovarius/Stratovarius-Melodic-Ballads.webp
-
-#   - name: shared-playlists
-#     behavior: merge
-#     files: *hmanzur_playlists
-
-
 configMapGenerator:
-  - name: shared-playlists
+  - name: hmanzur-playlists
     files:
+      #
+      # Smart Playlists
+      #
       - smarts/supermix.nsp
       - smarts/supersupermix.nsp
       - smarts/mamalonas.nsp
@@ -79,12 +20,9 @@ configMapGenerator:
       - smarts/top_2000s.nsp
       - smarts/top_2010s.nsp
       - smarts/top_2020s.nsp
-
-  - name: jasa1999-playlists
-    files: []
-
-  - name: hmanzur-playlists
-    files:
+      #
+      # Automated Playlists
+      #
       # Angra
       - angra/Angra-Temple-of-Shadows-20th-Anniversary-Tour.m3u
       - angra/Angra-The-Cycles-of-Rebirth.m3u
@@ -119,3 +57,12 @@ configMapGenerator:
       # - stratovarius/Stratovarius-Melodic-Ballads.webp
 
       - stratovarius/Stratovarius-Rock-Al-Parque-30th.m3u
+      # - stratovarius/Stratovarius-Rock-Al-Parque-30th.webp
+
+  - name: jasa1999-playlists
+    files:
+      - smarts/supermix.nsp
+      - smarts/supersupermix.nsp
+      - smarts/forgotten.nsp
+      - smarts/discovery.nsp
+      - smarts/salsa_merengue.nsp

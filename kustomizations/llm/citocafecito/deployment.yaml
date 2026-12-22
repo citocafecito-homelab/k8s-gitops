@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: citocafecito
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: citocafecito
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 0
+  template:
+    metadata:
+      labels:
+        app: citocafecito
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: ollama
+          image: ghcr.io/ggml-org/llama.cpp:server
+          args:
+            - "-m"
+            - "$(MODEL_PATH)"
+            - "-t"
+            - "$(THREADS)"
+            - "-c"
+            - "$(CTX_SIZE)"
+            - "--host"
+            - "$(HOST)"
+            - "--port"
+            - "$(PORT)"
+          envFrom:
+            - configMapRef:
+                name: llama-castillo-config
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            - name: model
+              mountPath: /models
+              readOnly: true
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 120
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 20
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: "4"
+              memory: "16Gi"
+            limits:
+              cpu: "8"
+              memory: "36Gi"
+      nodeSelector:
+        kubernetes.io/hostname: catimore
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+      volumes:
+        - name: model
+          hostPath:
+            path: /mnt/models
+            type: DirectoryOrCreate

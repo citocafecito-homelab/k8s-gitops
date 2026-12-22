@@ -92,8 +92,6 @@ spec:
           mountPath: /dev/dri
         - name: music-assistant-data
           mountPath: /data
-        - name: music
-          mountPath: /music
         - name: tmp
           mountPath: /tmp/config
       nodeSelector:
@@ -108,9 +106,6 @@ spec:
       - name: music-assistant-data
         persistentVolumeClaim:
           claimName: music-assistant-pvc
-      - name: music
-        hostPath:
-          path: /media/music
       - name: tmp
         emptyDir:
           medium: Memory

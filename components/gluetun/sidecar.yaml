@@ -13,6 +13,8 @@ spec:
           - -enduser
           - -providers
           - "$(VPN_SERVICE_PROVIDER)"
+          - -minratio
+          - "0.5"
         envFrom:
         - configMapRef:
             name: vpn-config

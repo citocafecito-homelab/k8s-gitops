@@ -1,4 +1,4 @@
-# find /media/music -type f -name "*.mp3" -exec bpm-tag -f {} \;
+# find /media/multimedia2/music -type f -name "*.mp3" -exec bpm-tag -f {} \;
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -26,11 +26,17 @@ spec:
           - sh
           - -c
           - |
-            mkdir -p /music/jasa1999/playlists/automated
-            mkdir -p /music/jasa1999/playlists/smarts
+            set -e
 
-            mkdir -p /music/hmanzur/playlists/automated
-            mkdir -p /music/hmanzur/playlists/smarts
+            for usuario in jasa1999 hmanzur dennys gysleine; do
+              BASE="/music/$usuario/playlists"
+
+              mkdir -p "$BASE/automated" "$BASE/smarts"
+
+              echo "Directorios creados para: $usuario"
+            done
+
+            echo "Proceso finalizado."
         securityContext:
           runAsUser: 1000
           runAsGroup: 1000
@@ -75,20 +81,18 @@ spec:
           mountPath: /data
         - name: music
           mountPath: /music
+
+        # Hmanzur Playlists
         - name: hmanzur-playlists
-          mountPath: /music/hmanzur/playlists/automated
+          mountPath: /music/hmanzur/playlists
           readOnly: false
-        - name: shared-playlists
-          mountPath: /music/hmanzur/playlists/smarts
-          readOnly: false
+        
+        # jasa1999 Playlists
         - name: jasa1999-playlists
-          mountPath: /music/jasa1999/playlists/automated
-          readOnly: false
-        - name: shared-playlists
-          mountPath: /music/jasa1999/playlists/smarts
+          mountPath: /music/jasa1999/playlists
           readOnly: false
       nodeSelector:
-        kubernetes.io/hostname: catimore
+        kubernetes.io/hostname: castillo
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
@@ -112,10 +116,6 @@ spec:
       - name: hmanzur-playlists
         configMap:
           name: hmanzur-playlists
-          defaultMode: 0444
-      - name: shared-playlists
-        configMap:
-          name: shared-playlists
           defaultMode: 0444
       - name: jasa1999-playlists
         configMap:

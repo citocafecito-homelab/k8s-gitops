@@ -58,14 +58,14 @@ spec:
         - name: scripts
           mountPath: /scripts
         - name: scripts
-          mountPath: /custom-cont-init.d/install-deps.sh
-          subPath: install-deps.sh
+          mountPath: /custom-cont-init.d/01-setup-config.sh
+          subPath: 01-setup-config.sh
         - name: downloads
           mountPath: /downloads
         - name: music 
           mountPath: /music
       nodeSelector:
-        kubernetes.io/hostname: catimore
+        kubernetes.io/hostname: castillo
       securityContext:
         fsGroup: 1000
       volumes:
@@ -82,5 +82,5 @@ spec:
           defaultMode: 0755
       - name: music
         hostPath:
-          path: /media/music
+          path: /media/multimedia2/music
           type: DirectoryOrCreate

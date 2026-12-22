@@ -1,0 +1,108 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: engine
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eddie-engine
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 0
+  template:
+    metadata:
+      labels:
+        app: eddie-engine
+    spec:
+      nodeSelector:
+        llm-lab/inference: 'true'
+      terminationGracePeriodSeconds: 60
+      initContainers:
+        - name: download-model
+          image: curlimages/curl:latest
+          command: ['/bin/sh', '-ec']
+          args:
+            - |
+              curl --fail --location --retry 5 --retry-delay 3 \
+                --output /models/model.gguf.tmp \
+                https://huggingface.co/SandLogicTechnologies/Qwen3-GGUF/resolve/main/Qwen_Qwen3-0.6B-Q4_K_M.gguf
+
+              echo "9acfc1e001311f34b4252001b626f2e466d592a42065f66571bff3790d4e1b14  /models/model.gguf.tmp" \
+                | sha256sum -c -
+
+              mv /models/model.gguf.tmp /models/model.gguf
+          volumeMounts:
+            - name: model
+              mountPath: /models
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+      containers:
+        - name: ollama
+          image: ghcr.io/ggml-org/llama.cpp:server-b13258
+          args:
+            - --model
+            - /models/model.gguf
+            - --alias
+            - eddie
+            - --host
+            - 0.0.0.0
+            - --port
+            - '8080'
+            - --threads
+            - '6'
+            - --ctx-size
+            - '8192'
+            - --parallel
+            - '2'
+            - --cache-ram
+            - '512'
+            - --metrics
+            - --jinja
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            - name: model
+              mountPath: /models
+              readOnly: true
+            - name: prompt
+              mountPath: /etc/eddie
+              readOnly: true
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 120
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 20
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 2
+              memory: 2Gi
+            limits:
+              memory: 4Gi
+      volumes:
+        - name: model
+          emptyDir:
+            sizeLimit: 2Gi
+        - name: prompt
+          configMap:
+            name: eddie-prompt

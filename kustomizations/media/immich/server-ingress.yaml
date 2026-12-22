@@ -12,14 +12,14 @@ spec:
           pathType: Prefix
           backend:
             service:
-              name: immich
+              name: immich-server
               port:
                 number: 2283
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: server-local
+  name: local
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: web
 spec:
@@ -32,6 +32,6 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: immich
+            name: immich-server
             port:
               number: 2283
