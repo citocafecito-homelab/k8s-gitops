@@ -34,7 +34,7 @@ spec:
         imagePullPolicy: Always
         ports:
         - name: http
-          containerPort: 9090
+          containerPort: 8080
         envFrom:
         - configMapRef:
             name: config
