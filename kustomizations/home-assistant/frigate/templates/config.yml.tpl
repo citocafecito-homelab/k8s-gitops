@@ -1,4 +1,4 @@
-{{- with secret "secret/data/frigate" -}}
+{{- with secret "secret/data/frigate" }}
 mqtt:
   enabled: true
   host: mosquitto.home-assistant.svc.cluster.local
@@ -28,15 +28,18 @@ ui:
 go2rtc:
   streams:
     {{- range $name, $cam := .Data.data.cameras }}
+    {{- if and (ne (index $cam "enabled") false) (ne (index $cam "disabled") true) }}
     {{ $name }}:
       - rtsp://{{ $cam.username }}:{{ $cam.password }}@{{ $cam.ip }}:{{ or $cam.port 554 }}/stream1
       - rtsp://{{ $cam.username }}:{{ $cam.password }}@{{ $cam.ip }}:{{ or $cam.port 554 }}/stream2
     {{- end }}
+    {{- end }}
 
 cameras:
   {{- range $name, $cam := .Data.data.cameras }}
+  {{- if and (ne (index $cam "enabled") false) (ne (index $cam "disabled") true) }}
   {{ $name }}:
-    enabled: {{ if ne (index $cam "enabled") nil }}{{ $cam.enabled }}{{ else }}true{{ end }}
+    enabled: true
     ffmpeg:
       inputs:
         - path: rtsp://{{ $cam.username }}:{{ $cam.password }}@{{ $cam.ip }}:{{ or $cam.port 554 }}/stream1
@@ -90,5 +93,7 @@ cameras:
           min_area: 2500
         cat:
           min_score: 0.55
+          min_area: 2500
+  {{- end }}
   {{- end }}
 {{- end }}
