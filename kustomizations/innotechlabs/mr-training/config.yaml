@@ -9,7 +9,7 @@ data:
   # Application configuration
   ENV_FILE: "/vault/secrets/environment.env"
   APP_ENV: "qa"
-  APP_PORT: "9090"
+  APP_PORT: "8080"
   APP_URL: "https://mr-training-git-qa-innotechlabs-projects.vercel.app/"
   CORS_ORIGINS: "https://mr-training.vercel.app,https://mr-training-git-qa-innotechlabs-projects.vercel.app,https://localplug.citocafecito.work"
 
