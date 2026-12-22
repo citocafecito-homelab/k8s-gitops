@@ -3,11 +3,11 @@ kind: Service
 metadata:
   name: postgresql
   labels:
-    app.kubernetes.io/name: postgresql
+    app.kubernetes.io/name: immich-postgresql
 spec:
   type: ClusterIP
   ports:
   - port: 5432
     targetPort: 5432
   selector:
-    app.kubernetes.io/name: postgresql
+    app.kubernetes.io/name: immich-postgresql

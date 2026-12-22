@@ -13,6 +13,13 @@ data:
   IMMICH_VIDEO_TRANSCODING_HWACCEL: "vaapi"
   IMMICH_WORKERS: "4"
   
+  # Database
+  DB_HOSTNAME: "immich-postgresql"
+  DB_PORT: "5432"
+  DB_DATABASE_NAME_FILE: "/vault/secrets/database"
+  DB_USERNAME_FILE: "/vault/secrets/username"
+  DB_PASSWORD_FILE: "/vault/secrets/password"
+
   # Cache
   REDIS_HOSTNAME: "immich-valkey"
   REDIS_PORT: "6379"
