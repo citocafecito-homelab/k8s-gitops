@@ -19,6 +19,7 @@ resources:
   - automation
   - auth
   - home-assistant
+  - kitchen
   - storage
   - media
   - monitoring
