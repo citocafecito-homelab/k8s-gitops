@@ -9,13 +9,13 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: immich
-      app.kubernetes.io/name: immich
+      app: immich-server
+      app.kubernetes.io/name: immich-server
   template:
     metadata:
       labels:
-        app: immich
-        app.kubernetes.io/name: immich
+        app: immich-server
+        app.kubernetes.io/name: immich-server
       annotations:
         app.kubernetes.io/documentation: "https://github.com/immich-app/immich"
         vault.hashicorp.com/agent-inject: "true"
@@ -23,19 +23,32 @@ spec:
         vault.hashicorp.com/agent-inject-secret-immich: "secret/data/immich"
         vault.hashicorp.com/agent-inject-template-immich: |
           {{- with secret "secret/data/immich" -}}
-          {{ printf "postgresql://%s:%s@immich-postgresql:5432/%s" .Data.data.DATABASE_USERNAME .Data.data.DATABASE_PASSWORD .Data.data.DATABASE_NAME | writeToFile "/vault/secrets/database" "vault" "vault" "0644"}}
+          {{ .Data.data.DATABASE_NAME | writeToFile "/vault/secrets/database" "vault" "vault" "0644" }}
+          {{ .Data.data.DATABASE_USERNAME | writeToFile "/vault/secrets/username" "vault" "vault" "0644" }}
+          {{ .Data.data.DATABASE_PASSWORD | writeToFile "/vault/secrets/password" "vault" "vault" "0644" }}
           {{- end -}}
     spec:
       enableServiceLinks: false
       serviceAccountName: immich-sa
+      initContainers:
+      - name: wait-for-postgres
+        image: postgres:18-alpine
+        command:
+        - sh
+        - -c
+        - |
+          until pg_isready -h "$DB_HOSTNAME" -p "${DB_PORT:-5432}"; do
+            echo "Esperando a que PostgreSQL esté listo..."
+            sleep 2
+          done
+        envFrom:
+        - configMapRef:
+            name: immich-config
       containers:
       - name: immich
         image: ghcr.io/immich-app/immich-server:release
         ports:
         - containerPort: 2283
-        env:
-        - name: DB_URL_FILE
-          value: "/vault/secrets/database"
         envFrom:
         - configMapRef:
             name: immich-config

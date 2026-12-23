@@ -3,16 +3,13 @@ kind: Service
 metadata:
   name: server
   labels:
-    app.kubernetes.io/name: immich
-    app.kubernetes.io/component: server
+    app.kubernetes.io/name: immich-server
 spec:
-  type: NodePort
-  selector:
-    app.kubernetes.io/name: server
+  type: ClusterIP
   ports:
-    - name: http
-      protocol: TCP
-      port: 2283
-      targetPort: 2283
+  - port: 2283
+    targetPort: 2283
+  selector:
+    app.kubernetes.io/name: immich-server
 
   
