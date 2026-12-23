@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mr-training-web-config
+  namespace: innotechlabs
+data:
+  # Application configuration
+  APP_ENV: "qa"
+  APP_PORT: "3000"
+  APP_NAME: "mr-training-web"
+  LOG_LEVEL: "info"
+
+  # Public frontend URLs
+  NEXT_PUBLIC_SITE_URL: "https://app.mrtraining.citocafecito.work"
+  NEXT_PUBLIC_APP_SCHEME: "mrtraining"
+  NEXT_PUBLIC_WEB_INVITE_URL: "https://mrtraining.citocafecito.work/invite"
+  NEXT_PUBLIC_EXPO_GO_URL: "exp://@innotechlabssas/mr-training"
+
+  # Go API — front se comunica con el API de mrtraining
+  # Desde el navegador usa la URL pública del Ingress del API.
+  # Desde dentro del cluster puede usar el servicio interno.
+  NEXT_PUBLIC_GO_API_URL: "https://mrtraining.citocafecito.work"
+  GO_API_URL: "http://mr-training-api.innotechlabs.svc.cluster.local:8080"
+
+  # Clerk (claves públicas; secretos via Vault igual que el API)
+  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_dXByaWdodC1tYXJ0ZW4tNjQuY2xlcmsuYWNjb3VudHMuZGV2JA"
+  NEXT_PUBLIC_SUPER_ADMIN_CLERK_IDS: "user_3LrC94yrr3qS2XPXRJ17POYop2i"
+
+  NEXT_PUBLIC_API_URL: "https://mrtraining.citocafecito.work"
+
+---
+

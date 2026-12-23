@@ -5,13 +5,16 @@ metadata:
 spec:
   ingressClassName: cloudflare-tunnel
   rules:
-  - host: mrtraining.citocafecito.work
+  # La API se muda a su propio subdominio; mrtraining.citocafecito.work queda
+  # para el front (web-ingress.yaml). Requiere public hostname + DNS en el
+  # tunnel de Cloudflare para mr-training-api.citocafecito.work.
+  - host: mr-training-api.citocafecito.work
     http:
       paths:
         - path: /
           pathType: Prefix
           backend:
             service:
-              name: mr-training
+              name: api
               port:
                 number: 8080
