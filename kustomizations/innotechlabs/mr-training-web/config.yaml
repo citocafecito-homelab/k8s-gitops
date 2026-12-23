@@ -23,8 +23,8 @@ data:
   GO_API_URL: "http://mr-training-api.innotechlabs.svc.cluster.local:8080"
 
   # Clerk (claves públicas; secretos via Vault igual que el API)
-  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ""
-  NEXT_PUBLIC_SUPER_ADMIN_CLERK_IDS: ""
+  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_dXByaWdodC1tYXJ0ZW4tNjQuY2xlcmsuYWNjb3VudHMuZGV2JA"
+  NEXT_PUBLIC_SUPER_ADMIN_CLERK_IDS: "user_3LrC94yrr3qS2XPXRJ17POYop2i"
 
   NEXT_PUBLIC_API_URL: "https://mrtraining.citocafecito.work"
 
