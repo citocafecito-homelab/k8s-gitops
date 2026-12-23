@@ -1,0 +1,57 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: kitchen
+
+namePrefix: kitchenowl-
+
+components:
+  - ../../../components/postgresql
+
+resources:
+  - sa.yaml
+  - config.yaml
+
+  # Frontend
+  - web-deployment.yaml
+  - web-svc.yaml
+
+  # Celery Worker
+  - celery-deployment.yaml
+
+  # Backend API
+  - api-deployment.yaml
+  - api-svc.yaml
+
+  # RabbitMQ
+  - rabbitmq-deployment.yaml
+  - rabbitmq-svc.yaml
+
+  # Public Ingress
+  - ingress.yaml
+
+patches:
+  - target:
+      kind: PersistentVolume
+      name: postgresql-pv
+    patch: |-
+      - op: replace
+        path: /spec/hostPath/path
+        value: /mnt/kitchenowl-postgresql
+
+  - target:
+      group: apps
+      version: v1
+      kind: StatefulSet
+      name: postgresql
+    patch: |-
+      - op: replace
+        path: /spec/template/metadata/annotations/vault.hashicorp.com~1agent-inject-secret-secrets
+        value: "secret/data/kitchenowl"
+      - op: replace
+        path: /spec/template/metadata/annotations/vault.hashicorp.com~1agent-inject-template-secrets
+        value: |-
+          {{- with secret "secret/data/kitchenowl" -}}
+          {{ .Data.data.DATABASE_NAME | writeToFile "/vault/secrets/database" "vault" "vault" "0644" }}
+          {{ .Data.data.DATABASE_USERNAME | writeToFile "/vault/secrets/username" "vault" "vault" "0644" }}
+          {{ .Data.data.DATABASE_PASSWORD | writeToFile "/vault/secrets/password" "vault" "vault" "0644" }}
+          {{- end -}}

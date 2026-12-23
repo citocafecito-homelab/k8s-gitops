@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: back
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: back
+  template:
+    metadata:
+      labels:
+        app: back
+      annotations:
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/role: "vault"
+        vault.hashicorp.com/agent-inject-secret-secrets: "secret/data/kitchenowl"
+        vault.hashicorp.com/agent-inject-template-secrets: |
+          {{- with secret "secret/data/kitchenowl" -}}
+          {{ .Data.data.JWT_SECRET_KEY | writeToFile "/vault/secrets/jwt" "vault" "vault" "0644" }}
+          
+          {{ .Data.data.DATABASE_NAME | writeToFile "/vault/secrets/database" "vault" "vault" "0644" }}
+          {{ .Data.data.DATABASE_USERNAME | writeToFile "/vault/secrets/username" "vault" "vault" "0644" }}
+          {{ .Data.data.DATABASE_PASSWORD | writeToFile "/vault/secrets/password" "vault" "vault" "0644" }}
+          {{- end -}}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: true
+      serviceAccountName: sa
+      containers:
+        - name: back
+          image: tombursch/kitchenowl-backend:latest
+          args:
+            - --ini
+            - wsgi.ini:web
+            - --gevent
+            - "10"
+          envFrom:
+            - configMapRef:
+                name: kitchenowl-config
+          ports:
+            - name: http
+              containerPort: 5000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "2"
+              memory: 20Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      nodeSelector:
+        kubernetes.io/hostname: castillo
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: data
+          hostPath:
+            path: /mnt/kitchenowl
+            type: DirectoryOrCreate
