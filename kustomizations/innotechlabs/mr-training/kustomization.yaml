@@ -17,3 +17,7 @@ resources:
 - deployment.yaml
 - svc.yaml
 - ingress.yaml
+- web-config.yaml
+- web-deployment.yaml
+- web-svc.yaml
+- web-ingress.yaml

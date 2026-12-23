@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: innotechlabs
+data:
+  # Public QA URL of the Go API (k8s homelab). The web client has its
+  # NEXT_PUBLIC_* values baked at image build time (see
+  # mr-training/apps/web/Dockerfile); these runtime values cover the
+  # server-side API routes and the Next.js rewrites.
+  NEXT_PUBLIC_GO_API_URL: "https://mr-training-api.citocafecito.work"
+  GO_API_ORIGIN: "https://mr-training-api.citocafecito.work"
