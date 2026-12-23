@@ -30,7 +30,11 @@ spec:
       enableServiceLinks: false
       containers:
       - name: api
-        image:  ghcr.io/innotechlabs01/mrtraining/backend:latest
+        # La construye y publica mr-training (.github/workflows/cd-qa.yml) en
+        # cada push a qa. Namespace innotechlabs01 (PAT del equipo via
+        # GHCR_PAT; la org Inno-Techs-Labs restringe la creación de paquetes;
+        # el ghcr-secret del cluster ya apunta a este namespace).
+        image: ghcr.io/innotechlabs01/mr-training-api:qa
         imagePullPolicy: Always
         ports:
         - name: http
@@ -38,6 +42,20 @@ spec:
         envFrom:
         - configMapRef:
             name: config
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          failureThreshold: 3
         resources:
           requests:
             cpu: 50m

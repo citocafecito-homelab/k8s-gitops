@@ -10,8 +10,9 @@ data:
   ENV_FILE: "/vault/secrets/environment.env"
   APP_ENV: "qa"
   APP_PORT: "8080"
-  APP_URL: "https://mr-training-git-qa-innotechlabs-projects.vercel.app/"
-  CORS_ORIGINS: "https://mr-training.vercel.app,https://mr-training-git-qa-innotechlabs-projects.vercel.app,https://localplug.citocafecito.work"
+  # Front QA en k8s (reemplaza a Vercel); la API vive en mr-training-api.citocafecito.work
+  APP_URL: "https://mrtraining.citocafecito.work/"
+  CORS_ORIGINS: "https://mrtraining.citocafecito.work,https://localplug.citocafecito.work"
   FIREBASE_PROJECT_ID: "mr-training-deploy"
   EMBEDDED_WORKER: "true"
 
