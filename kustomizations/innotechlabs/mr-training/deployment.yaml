@@ -30,7 +30,9 @@ spec:
       enableServiceLinks: false
       containers:
       - name: api
-        image:  ghcr.io/innotechlabs01/mrtraining/backend:latest
+        # Built & pushed by mr-training (.github/workflows/cd-qa.yml) on every
+        # push to qa. Namespace = org del repo (GITHUB_TOKEN con packages:write).
+        image: ghcr.io/inno-techs-labs/mr-training-api:qa
         imagePullPolicy: Always
         ports:
         - name: http
@@ -38,6 +40,20 @@ spec:
         envFrom:
         - configMapRef:
             name: config
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          failureThreshold: 3
         resources:
           requests:
             cpu: 50m
