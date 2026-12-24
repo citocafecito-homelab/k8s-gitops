@@ -1,7 +1,7 @@
 {
   "name": "Happy Carrito",
   "comment": "Música Familiar para todos en la carretera",
-  "any": [
+  "all": [
     { "notContains": { "genre": "Power Metal" } },
     { "notContains": { "genre": "Death Metal" } },
     { "notContains": { "genre": "Black Metal" } },
@@ -14,5 +14,5 @@
     { "notContains": { "artist": "Sinergia" } }
   ],
   "sort": "random",
-  "limitPercent": 20
+  "limitPercent": 30
 }
