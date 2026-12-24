@@ -24,4 +24,4 @@ resources:
   - media
   - monitoring
   - streaming
-  - innotechlabs
+  #- innotechlabs
