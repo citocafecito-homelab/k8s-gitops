@@ -66,3 +66,4 @@ configMapGenerator:
       - smarts/forgotten.nsp
       - smarts/discovery.nsp
       - smarts/salsa_merengue.nsp
+      - smarts/road.nsp

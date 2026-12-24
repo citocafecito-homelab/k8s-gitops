@@ -14,5 +14,6 @@
     }
   ],
   "sort": "random",
-  "limitPercent": 50
+  "limitPercent": 20,
+  "refreshDelay": "1d"
 }

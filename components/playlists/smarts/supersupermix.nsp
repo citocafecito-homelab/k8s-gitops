@@ -47,5 +47,5 @@
     }
   ],
   "sort": "random",
-  "limit": 300
+  "limitPercent": 10
 }
