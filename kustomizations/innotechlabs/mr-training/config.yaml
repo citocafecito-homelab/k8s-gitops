@@ -13,12 +13,14 @@ data:
   # Front QA en k8s (reemplaza a Vercel); la API vive en mr-training-api.citocafecito.work
   APP_URL: "https://mrtraining.citocafecito.work/"
   CORS_ORIGINS: "https://mrtraining.citocafecito.work,https://localplug.citocafecito.work"
+
+  # Firebase Auth (mobile) + background workers
   FIREBASE_PROJECT_ID: "mr-training-deploy"
   EMBEDDED_WORKER: "true"
 
   # Redis configuration
   REDIS_URL: "redis://mr-training-valkey:6379"
-  
+
   # User and group configuration
   GUID: "1000"
   UID: "1000"

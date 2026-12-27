@@ -36,10 +36,10 @@ patches:
       name: postgresql
     patch: |-
       - op: replace
-        path: /spec/template/metadata/annotations/vault.hashicorp.com~1agent-inject-secret-database
+        path: /spec/template/metadata/annotations/vault.hashicorp.com~1agent-inject-secret-secrets
         value: "secret/data/reactive-resume"
       - op: replace
-        path: /spec/template/metadata/annotations/vault.hashicorp.com~1agent-inject-template-database
+        path: /spec/template/metadata/annotations/vault.hashicorp.com~1agent-inject-template-secrets
         value: |-
           {{- with secret "secret/data/reactive-resume" -}}
           {{ .Data.data.DATABASE_NAME | writeToFile "/vault/secrets/database" "vault" "vault" "0644" }}

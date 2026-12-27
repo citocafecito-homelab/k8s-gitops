@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config
+data:
+  KITCHENOWL_MCP_ENABLED: "false"
+  MESSAGE_BROKER: "amqp://kitchenowl-rabbitmq"
+  FRONT_URL: "https://kitchenowl.citocafecito.work"
+  JWT_SECRET_KEY_FILE: "/vault/secrets/jwt"
+
+  # Database
+  DB_DRIVER: "postgresql"
+  DB_HOST: "kitchenowl-postgresql"
+  DB_NAME: "kitchenowl"
+  DB_USER_FILE: "/vault/secrets/username"
+  DB_PASSWORD_FILE: "/vault/secrets/password"

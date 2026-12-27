@@ -30,11 +30,9 @@ spec:
       enableServiceLinks: false
       containers:
       - name: api
-        # La construye y publica mr-training (.github/workflows/cd-qa.yml) en
-        # cada push a qa. Namespace innotechlabs01 (PAT del equipo via
-        # GHCR_PAT; la org Inno-Techs-Labs restringe la creación de paquetes;
-        # el ghcr-secret del cluster ya apunta a este namespace).
-        image: ghcr.io/innotechlabs01/mr-training-api:qa
+        # Built & pushed by mr-training (.github/workflows/cd-qa.yml) on every
+        # push to qa. Namespace = org del repo (GITHUB_TOKEN con packages:write).
+        image: ghcr.io/inno-techs-labs/mr-training-api:qa
         imagePullPolicy: Always
         ports:
         - name: http

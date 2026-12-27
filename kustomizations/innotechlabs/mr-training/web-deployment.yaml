@@ -19,9 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
       - name: web
-        # Namespace innotechlabs01 (PAT del equipo via GHCR_PAT; el
-        # ghcr-secret del cluster ya apunta a este namespace).
-        image: ghcr.io/innotechlabs01/mr-training-web:qa
+        image: ghcr.io/inno-techs-labs/mr-training-web:qa
         imagePullPolicy: Always
         ports:
         - name: http
