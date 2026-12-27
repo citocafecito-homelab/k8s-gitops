@@ -5,6 +5,5 @@ resources:
 - sa.yaml
 - local-plug
 - mr-training
-- mr-training-web
 
 namespace: innotechlabs

@@ -14,6 +14,16 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: web
+      annotations:
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/role: "vault"
+        vault.hashicorp.com/agent-inject-secret-environment.env: "secret/data/innotechlabs/mr-training-web"
+        vault.hashicorp.com/agent-inject-template-environment.env: |
+          {{- with secret "secret/data/innotechlabs/mr-training-web" -}}
+          {{- range $key, $value := .Data.data }}
+          {{ $key }}={{ $value }}
+          {{- end }}
+          {{- end }}
     spec:
       serviceAccountName: innotechlabs
       enableServiceLinks: false
@@ -21,6 +31,14 @@ spec:
       - name: web
         image: ghcr.io/inno-techs-labs/mr-training-web:qa
         imagePullPolicy: Always
+        # Next.js no lee el archivo de Vault: se exporta antes de arrancar.
+        command: ["/bin/sh", "-c"]
+        args:
+        - |
+          while IFS= read -r line || [ -n "$line" ]; do
+            case "$line" in [A-Za-z_]*=*) export "$line" ;; esac
+          done < /vault/secrets/environment.env
+          exec node apps/web/server.js
         ports:
         - name: http
           containerPort: 3000
@@ -49,7 +67,7 @@ spec:
           periodSeconds: 10
           failureThreshold: 3
         securityContext:
-          allowPrivilegeEscalable: false
+          allowPrivilegeEscalation: false
           readOnlyRootFilesystem: false
           capabilities:
             drop:
