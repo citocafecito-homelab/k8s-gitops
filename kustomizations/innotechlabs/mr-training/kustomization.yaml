@@ -21,3 +21,11 @@ resources:
 - web-deployment.yaml
 - web-svc.yaml
 - web-ingress.yaml
+
+# Versión desplegada: commit de Inno-Techs-Labs/VYNTRO (rama qa).
+# Para publicar otra, cambiar newTag en las dos imágenes.
+images:
+- name: ghcr.io/inno-techs-labs/mr-training-api
+  newTag: "45ecc99910b4690089909131a13bd5b67bdcca35"
+- name: ghcr.io/inno-techs-labs/mr-training-web
+  newTag: "45ecc99910b4690089909131a13bd5b67bdcca35"
