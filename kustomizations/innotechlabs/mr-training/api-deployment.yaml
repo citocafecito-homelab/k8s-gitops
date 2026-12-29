@@ -19,17 +19,17 @@ spec:
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: "vault"
         vault.hashicorp.com/agent-inject-secret-environment: "secret/data/innotechlabs/mr-training"
-        vault.hashicorp.com/agent-inject-secret-database: "secret/data/innotechlabs/mr-training-database"
+        # vault.hashicorp.com/agent-inject-secret-database: "secret/data/innotechlabs/mr-training-database"
         vault.hashicorp.com/agent-inject-template-environment.env: |
           {{- with secret "secret/data/innotechlabs/mr-training" -}}
           {{- range $key, $value := .Data.data }}
           {{ $key }}="{{ $value }}"
-          {{- end -}}
-          {{- end -}}
+          {{- end }}
+          {{- end }}
 
-          {{- with secret "secret/data/innotechlabs/mr-training-database" -}}
-          DATABASE_URL="postgresql://{{ .Data.data.DATABASE_USERNAME }}:{{ .Data.data.DATABASE_PASSWORD }}@mr-training-postgresql:5432/{{ .Data.data.DATABASE_NAME }}"
-          {{- end -}}
+        # {{- with secret "secret/data/innotechlabs/mr-training-database" -}}
+        # DATABASE_URL="postgresql://{{ .Data.data.DATABASE_USERNAME }}:{{ .Data.data.DATABASE_PASSWORD }}@mr-training-postgresql:5432/{{ .Data.data.DATABASE_NAME }}"
+        # {{- end -}}
     spec: 
       serviceAccountName: innotechlabs
       enableServiceLinks: false

@@ -1,56 +1,69 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: infisical
+  name: server
   labels:
-    app.kubernetes.io/name: infisical
-    app.kubernetes.io/instance: infisical-selfhosted
+    app.kubernetes.io/name: infisical-server
 
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: infisical
-      app.kubernetes.io/name: infisical
+      app: server
+      app.kubernetes.io/name: infisical-server
   template:
     metadata:
       labels:
-        app: infisical
-        app.kubernetes.io/name: infisical
+        app: server
+        app.kubernetes.io/name: infisical-server
       annotations:
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: vault
         vault.hashicorp.com/agent-inject-secret-smtp: "secret/data/smtp"
-        vault.hashicorp.com/secret-volume-path: "/etc/infisical"
+        vault.hashicorp.com/agent-inject-secret-infisical: "secret/data/infisical"
+
+        vault.hashicorp.com/agent-inject-secret-infisical.rb: "secret/data/infisical"
+        vault.hashicorp.com/secret-volume-path-infisical.rb: "/etc/infisical"
         vault.hashicorp.com/agent-inject-template-infisical.rb: |
           {{ with secret "secret/data/smtp" -}}
-          # Variables de SMTP (Nota: estas pueden requerir un manejo diferente en Ruby si no son parte de infisical_core)
+          # SMTP Configuration
           infisical_core['SMTP_HOST'] = '{{ .Data.data.HOST }}'
           infisical_core['SMTP_PORT'] = '{{ .Data.data.PORT }}'
           infisical_core['SMTP_USERNAME'] = '{{ .Data.data.USER }}'
           infisical_core['SMTP_PASSWORD'] = '{{ .Data.data.PASSWORD }}'
+
+          {{- with secret "secret/data/infisical" -}}
+          # Auth Config
+          infisical_core['ENCRYPTION_KEY'] = '{{ .Data.data.ENCRYPTION_KEY }}'
+          infisical_core['AUTH_SECRET'] = '{{ .Data.data.AUTH_SECRET }}'
+
+          # Database Configuration
+          infisical_core['DB_CONNECTION_URI'] = 'postgres://{{ .Data.data.DATABASE_USERNAME }}:{{ .Data.data.DATABASE_PASSWORD }}@infisical-postgresql:5432/{{ .Data.data.DATABASE_NAME }}'
+          {{- end -}}
+          {{- end -}}
+
+        vault.hashicorp.com/agent-inject-file-environment: "environment.env"
+        vault.hashicorp.com/error-on-missing-key-environment: "true"
+        vault.hashicorp.com/agent-inject-template-environment: |
+          {{ with secret "secret/data/infisical" }}
+          ENCRYPTION_KEY="{{ .Data.data.ENCRYPTION_KEY }}"
+          AUTH_SECRET="{{ .Data.data.AUTH_SECRET }}"
+          DB_CONNECTION_URI="postgres://{{ .Data.data.DATABASE_USERNAME }}:{{ .Data.data.DATABASE_PASSWORD }}@infisical-postgresql:5432/{{ .Data.data.DATABASE_NAME }}"
           {{ end }}
     spec:
       containers:
       - name: infisical
         image: infisical/infisical:latest
+        command: ["node"]
+        args:
+          - "--enable-source-maps"
+          - "--env-file=/vault/secrets/environment.env"
+          - "/backend/dist/main.mjs"
         env:
-        - name: ENCRYPTION_KEY
-          valueFrom:
-            secretKeyRef:
-              name: infisical
-              key: ENCRYPTION_KEY
-        - name: AUTH_SECRET
-          valueFrom:
-            secretKeyRef:
-              name: infisical
-              key: AUTH_SECRET
-        - name: DB_CONNECTION_URI
-          value: "postgresql://infisical:infisical@infisical-postgresql:5432/infisical"
         - name: REDIS_URL
-          value: "redis://infisical-redis:6379"
+          value: "redis://infisical-valkey:6379"
         - name: SITE_URL
-          value: "http://infisical.citocafecito.work"
+          value: "https://infisical.citocafecito.work"
         - name: AUTH_ENABLED
           value: "true"
         - name: EMAIL_SERVICE
