@@ -31,16 +31,12 @@ spec:
       enableServiceLinks: false
       containers:
       - name: web
-        image: ghcr.io/inno-techs-labs/mr-training-web:qa
+        image: ghcr.io/inno-techs-labs/mr-training-web:8f542a0795ea2cad7f20ceac450eef2e1b644afc
         imagePullPolicy: Always
-        # Next.js no lee el archivo de Vault: se exporta antes de arrancar.
-        command: ["/bin/sh", "-c"]
-        args:
-        - |
-          while IFS= read -r line || [ -n "$line" ]; do
-            case "$line" in [A-Za-z_]*=*) export "$line" ;; esac
-          done < /vault/secrets/environment.env
-          exec node apps/web/server.js
+        command:
+        - node
+        - --env-file=/vault/secrets/environment.env
+        - apps/web/server.js
         ports:
         - name: http
           containerPort: 3000
@@ -75,9 +71,9 @@ spec:
             drop:
             - ALL
       securityContext:
-        fsGroup: 1001
-        runAsUser: 1001
-        runAsGroup: 1001
+        fsGroup: 1000
+        runAsUser: 1000
+        runAsGroup: 1000
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault

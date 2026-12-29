@@ -5,16 +5,40 @@ metadata:
 spec:
   ingressClassName: cloudflare-tunnel
   rules:
-  # La API se muda a su propio subdominio; mrtraining.citocafecito.work queda
-  # para el front (web-ingress.yaml). Requiere public hostname + DNS en el
-  # tunnel de Cloudflare para mr-training-api.citocafecito.work.
-  - host: mr-training-api.citocafecito.work
+  - host: mrtraining.citocafecito.work
     http:
       paths:
         - path: /
           pathType: Prefix
           backend:
             service:
+              name: web
+              port:
+                number: 3000
+        - path: /api
+          pathType: Prefix
+          backend:
+            service:
               name: api
               port:
                 number: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: postgresql
+  annotations:
+    cloudflare-tunnel-ingress-controller.strrl.dev/backend-protocol: "tcp"
+spec:
+  ingressClassName: cloudflare-tunnel
+  rules:
+    - host: mrtrainingdb.citocafecito.work
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mr-training-postgresql
+                port:
+                  number: 5432

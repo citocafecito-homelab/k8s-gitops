@@ -5,7 +5,7 @@ namePrefix: mr-training-
 
 components:
   - ../../../components/valkey
-  # - ../../../components/postgresql
+  - ../../../components/postgresql
 
 labels:
   - pairs:
@@ -13,19 +13,39 @@ labels:
     includeSelectors: false
 
 resources:
-- config.yaml
-- deployment.yaml
-- svc.yaml
-- ingress.yaml
+- api-config.yaml
+- api-deployment.yaml
+- api-svc.yaml
+
 - web-config.yaml
 - web-deployment.yaml
 - web-svc.yaml
-- web-ingress.yaml
 
-# Versión desplegada: commit de Inno-Techs-Labs/VYNTRO (rama qa).
-# Para publicar otra, cambiar newTag en las dos imágenes.
-images:
-- name: ghcr.io/inno-techs-labs/mr-training-api
-  newTag: "45ecc99910b4690089909131a13bd5b67bdcca35"
-- name: ghcr.io/inno-techs-labs/mr-training-web
-  newTag: "45ecc99910b4690089909131a13bd5b67bdcca35"
+- ingress.yaml
+
+patches:
+  - target:
+      kind: PersistentVolume
+      name: postgresql-pv
+    patch: |-
+      - op: replace
+        path: /spec/hostPath/path
+        value: /mnt/mrtraining-postgresql
+
+  - target:
+      group: apps
+      version: v1
+      kind: StatefulSet
+      name: postgresql
+    patch: |-
+      - op: replace
+        path: /spec/template/metadata/annotations/vault.hashicorp.com~1agent-inject-secret-secrets
+        value: "secret/data/innotechlabs/mr-training-database"
+      - op: replace
+        path: /spec/template/metadata/annotations/vault.hashicorp.com~1agent-inject-template-secrets
+        value: |-
+          {{- with secret "secret/data/innotechlabs/mr-training-database" -}}
+          {{ .Data.data.DATABASE_NAME | writeToFile "/vault/secrets/database" "vault" "vault" "0644" }}
+          {{ .Data.data.DATABASE_USERNAME | writeToFile "/vault/secrets/username" "vault" "vault" "0644" }}
+          {{ .Data.data.DATABASE_PASSWORD | writeToFile "/vault/secrets/password" "vault" "vault" "0644" }}
+          {{- end -}}
