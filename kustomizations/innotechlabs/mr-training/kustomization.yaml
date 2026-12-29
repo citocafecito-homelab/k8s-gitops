@@ -23,6 +23,8 @@ resources:
 
 - ingress.yaml
 
+- migration-job.yaml
+
 patches:
   - target:
       kind: PersistentVolume

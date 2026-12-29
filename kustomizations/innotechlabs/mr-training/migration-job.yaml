@@ -1,0 +1,76 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: db-migrate
+  namespace: innotechlabs
+spec:
+  schedule: "0 0 1 1 *"
+  suspend: true
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        metadata:
+          annotations:
+            vault.hashicorp.com/agent-inject: "true"
+            vault.hashicorp.com/role: "vault"
+            vault.hashicorp.com/agent-pre-populate-only: "true"
+            vault.hashicorp.com/agent-inject-secret-secret: "secret/data/innotechlabs/mr-training-database"
+            vault.hashicorp.com/agent-inject-template-database: |
+              {{- with secret "secret/data/innotechlabs/mr-training-database" -}}
+              postgresql://{{ .Data.data.DATABASE_USERNAME }}:{{ .Data.data.DATABASE_PASSWORD }}@mr-training-postgresql:5432/{{ .Data.data.DATABASE_NAME }}
+              {{- end -}}
+        spec:
+          serviceAccountName: innotechlabs
+          enableServiceLinks: false
+          restartPolicy: Never
+          containers:
+            - name: migrate
+              image: golang:1.27
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: GIT_TERMINAL_PROMPT
+                  value: "0"
+                - name: DEBIAN_FRONTEND
+                  value: "noninteractive"
+                - name: DOCKER_CONFIG
+                  value: "/var/run/ghcr/.dockerconfigjson"
+              command:
+                - bash
+                - -c
+                - |
+                  set -euo pipefail
+
+                  apt-get update -qq
+                  apt-get install -y -qq jq
+
+                  LOCAL_DATABASE_URL="$(cat /vault/secrets/database)"
+                  export LOCAL_DATABASE_URL
+
+                  # @uri codifica caracteres especiales para usarlos en la URL.
+                  GITHUB_USERNAME="$(
+                    jq -er '.auths["ghcr.io"].username | select(type == "string" and length > 0) | @uri' \
+                      "$DOCKER_CONFIG"
+                  )"
+                  
+                  GITHUB_TOKEN="$(
+                    jq -er '.auths["ghcr.io"].password | select(type == "string" and length > 0) | @uri' \
+                      "$DOCKER_CONFIG"
+                  )"
+
+                  echo "Cloning repository with GitHub credentials"
+                  git clone \
+                  "https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com/Inno-Techs-Labs/VYNTRO.git" \
+                  /app
+
+                  git -C /app remote set-url origin https://github.com/Inno-Techs-Labs/VYNTRO.git
+
+                  bash /app/scripts/migrate-all.sh
+              volumeMounts:
+                - name: ghcr-credentials
+                  mountPath: /var/run/ghcr
+                  readOnly: true
+          volumes:
+            - name: ghcr-credentials
+              secret:
+                secretName: ghcr-secret
