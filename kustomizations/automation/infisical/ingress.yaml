@@ -12,6 +12,6 @@ spec:
           pathType: Prefix
           backend:
             service:
-              name: infisical
+              name: infisical-server
               port:
                 number: 80

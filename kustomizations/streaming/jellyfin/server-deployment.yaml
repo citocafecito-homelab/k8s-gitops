@@ -56,7 +56,7 @@ spec:
             memory: "2Gi"
           limits:
             cpu: "4"
-            memory: "4Gi"
+            memory: "8Gi"
         securityContext:
           privileged: true
           capabilities:
@@ -119,7 +119,7 @@ spec:
       - name: shm
         emptyDir:
           medium: Memory
-          sizeLimit: 512Mi
+          sizeLimit: 1Gi
       - name: config
         hostPath:
           path: /mnt/jellyfin

@@ -43,7 +43,7 @@ spec:
         image: pihole/pihole:latest
         envFrom:
         - configMapRef:
-            name: pihole-global
+            name: pihole-global 
         - configMapRef:
             name: pihole-primary
         resources:
@@ -51,7 +51,7 @@ spec:
             cpu: "10m"
             memory: "64Mi"
           limits:
-            cpu: "50m"
+            cpu: "1"
             memory: "256Mi"
         securityContext:
           capabilities:
@@ -70,9 +70,10 @@ spec:
         - name: custom-dns
           mountPath: /etc/dnsmasq.d/custom.conf
           subPath: custom.conf
-        - name: adlists
-          mountPath: /etc/pihole/adlists.list
-          subPath: adlists.list
+        # - name: lists
+        #   mountPath: /etc/pihole/adlists.list
+        #   subPath: adlists.list
+        #   readOnly: true
       nodeSelector:
         kubernetes.io/hostname: catuai
       tolerations:
@@ -87,9 +88,9 @@ spec:
       - name: custom-dns
         configMap:
           name: pihole-custom-dns
-      - name: adlists
-        configMap:
-          name: pihole-adlists
+      # - name: lists
+      #   configMap:
+      #     name: pihole-lists
       - name: pihole-etc
         hostPath:
           path: /mnt/pihole

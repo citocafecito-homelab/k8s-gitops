@@ -67,11 +67,18 @@ spec:
           mountPath: /etc/pihole
         - name: shm-volume
           mountPath: /dev/shm
+        # - name: lists
+        #   mountPath: /etc/pihole/adlists.list
+        #   subPath: adlists.list
+        #   readOnly: true
       volumes:
       - name: shm-volume
         emptyDir:
           medium: Memory
           sizeLimit: 256Mi
+      # - name: lists
+      #   configMap:
+      #     name: pihole-lists
       - name: pihole-etc
         hostPath:
           path: /mnt/pihole

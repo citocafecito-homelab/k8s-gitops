@@ -6,5 +6,6 @@ resources:
 - yt-po
 # - buzzkit
 - byparr
+- infisical
 
 namespace: automation

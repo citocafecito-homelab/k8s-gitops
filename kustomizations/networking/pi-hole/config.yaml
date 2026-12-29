@@ -4,15 +4,16 @@ metadata:
   name: pihole-global
 data:
   TZ: "America/Bogota"
-  WEBPASSWORD_FILE: "/vault/secrets/admin_password"
   DNSMASQ_LISTENING: "all"
+
+  # Needs to be empty for setting up password from file
+  FTLCONF_webserver_api_password: ""
+  WEBPASSWORD_FILE: "/vault/secrets/admin_password"
 
   FTLCONF_misc_etc_dnsmasq_d: "true"
   FTLCONF_dns_revServers: "true,192.168.1.0/24,192.168.1.1"
-  # FTLCONF_dns_upstreams: "1.1.1.1;1.0.0.1;2606:4700:4700::1111;2001:4860:4860::8888"
   FTLCONF_dns_upstreams: "1.1.1.1;1.0.0.1;8.8.8.8;8.8.4.4"
   FTLCONF_dns_AAAA: "true"
-
   FTLCONF_database_maxDBdays: "7"
   FTLCONF_database_DBimport: "false"
 ---
@@ -23,8 +24,6 @@ metadata:
 data:
   # --- Interface Binding ---
   FTLCONF_dns_interface: "enp1s0"
-  # --- Global Config ---
-  # FTLCONF_dns_listeningMode: "all"
 
   # --- DHCPv4 ---
   FTLCONF_dhcp_active: "true"
@@ -65,17 +64,3 @@ data:
 
     # Printers
     address=/impresora.lan/192.168.1.225
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: pihole-adlists
-data:
-  adlists.list: |
-    https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
-    # https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/pro.plus.txt
-    https://raw.githubusercontent.com/stevejenkins/pi-hole-lists/refs/heads/main/blocklists.txt
-    https://someonewhocares.org/hosts/zero/hosts
----
-
-

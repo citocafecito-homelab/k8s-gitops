@@ -54,8 +54,8 @@ spec:
             cpu: "5m"
             memory: 128Mi
           limits:
-            cpu: "1"
-            memory: 512Mi
+            cpu: "2"
+            memory: 1Gi
         envFrom:
         - configMapRef:
             name: navidrome-config
@@ -73,8 +73,6 @@ spec:
         securityContext:
           privileged: false
         volumeMounts:
-        - name: cache
-          mountPath: /data/cache
         - name: dri
           mountPath: /dev/dri
         - name: data
@@ -99,10 +97,6 @@ spec:
         fsGroup: 1000
         supplementalGroups: [44, 107, 992]
       volumes:
-      - name: cache
-        emptyDir:
-          medium: Memory
-          sizeLimit: "1Gi"
       - name: dri
         hostPath:
           path: /dev/dri
