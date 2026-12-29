@@ -1,6 +1,9 @@
 kube-prometheus-stack:
   namespaceOverride: monitoring
 
+  alertmanager:
+    enabled: true
+
   coreDns:
     enabled: true
   
@@ -32,22 +35,25 @@ kube-prometheus-stack:
     enabled: true
   
   kubelet:
+  
     serviceMonitor:
       https: true
       attachMetadata:
         node: true
-      cAdvisorMetricRelabelings:
-        - sourceLabels: [__name__]
-          regex: 'container_memory_usage_bytes'
-          targetLabel: __name__
-          replacement: 'container_memory_usage_bytes_old'
-          action: replace
-        - sourceLabels: [__name__]
-          regex: 'container_memory_working_set_bytes'
-          targetLabel: __name__
-          replacement: 'container_memory_usage_bytes'
-          action: replace
+      cAdvisorMetricRelabelings: []
+        # - sourceLabels: [__name__]
+        #   regex: 'container_memory_usage_bytes'
+        #   targetLabel: __name__
+        #   replacement: 'container_memory_usage_bytes_old'
+        #   action: replace
+        # - sourceLabels: [__name__]
+        #   regex: 'container_memory_working_set_bytes'
+        #   targetLabel: __name__
+        #   replacement: 'container_memory_usage_bytes'
+        #   action: replace
+          
   grafana:
+    enabled: true
     ingress:
       enabled: true
       ingressClassName: "traefik"
@@ -79,15 +85,15 @@ kube-prometheus-stack:
             - targets: ['navidrome.media.svc.cluster.local:4533']
 
       nodeSelector:
-        kubernetes.io/hostname: catuai
+        kubernetes.io/hostname: catimore
     
       retention: 30d
 
       securityContext:
         runAsUser: 1000
-        runAsGroup: 2000
+        runAsGroup: 1000
         runAsNonRoot: true
-        fsGroup: 2000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
 
