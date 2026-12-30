@@ -1,0 +1,106 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: audiobookshelf
+  labels:
+    app: audiobookshelf
+    app.kubernetes.io/name: audiobookshelf
+    tier: disposable
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: audiobookshelf
+      app.kubernetes.io/name: audiobookshelf
+  template:
+    metadata:
+      labels:
+        app: audiobookshelf
+        app.kubernetes.io/name: audiobookshelf
+    spec:
+      enableServiceLinks: false
+      containers:
+      - name: audiobookshelf
+        image: ghcr.io/advplyr/audiobookshelf:latest
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: streaming-stack-config
+        env:
+        - name: LIBVA_DRIVER_NAME
+          value: "iHD"
+        - name: CONFIG_PATH
+          value: /config
+        - name: METADATA_PATH
+          value: /config/metadata
+        - name: BACKUP_PATH
+          value: /config/backups
+        - name: HOST
+          value: "0.0.0.0"
+        - name: PORT
+          value: "8080"
+        - name: ROUTER_BASE_PATH
+          value: ""
+        resources:
+          requests:
+            memory: 512Mi
+            cpu: 200m
+          limits:
+            cpu: 2
+            memory: 4Gi
+        securityContext:
+          privileged: false
+          allowPrivilegeEscalation: true
+          capabilities:
+            drop: ["ALL"]
+            add: ["SYS_RAWIO", "SETPCAP", "SYS_ADMIN", "CHOWN", "SETUID", "SETGID"]
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 20
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 5
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 15
+          timeoutSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: dri
+          mountPath: /dev/dri
+        - name: config
+          mountPath: /config
+        - name: podcasts
+          mountPath: /podcasts
+          subPath: podcasts
+        - name: podcasts
+          mountPath: /audiobooks
+          subPath: audiobooks
+      nodeSelector:
+        kubernetes.io/hostname: castillo
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: [44, 107, 992]
+      volumes:
+      - name: dri
+        hostPath:
+          path: /dev/dri
+      - name: config
+        hostPath:
+          path: /mnt/audiobookshelf
+          type: DirectoryOrCreate
+      - name: podcasts
+        hostPath:
+          path: /media/downloads
+          type: DirectoryOrCreate

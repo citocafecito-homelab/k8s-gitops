@@ -3,6 +3,12 @@ kind: Kustomization
 
 namespace: streaming
 
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: streaming-stack
+      app.kubernetes.io/instance: streaming-stack
+    includeSelectors: false
+
 components:
   - ../../components/scripts
   - ../../components/gluetun
@@ -23,6 +29,7 @@ resources:
 - lidarr
 - seerr
 - whisparr
+- audiobookshelf
 
 # Habiflix Stack
 # - dispatcharr # (deprecated)

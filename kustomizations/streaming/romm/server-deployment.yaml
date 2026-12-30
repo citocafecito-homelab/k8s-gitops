@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: server
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: romm-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: romm-server
+      annotations:
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/role: vault
+        vault.hashicorp.com/agent-inject-secret-db-name: secret/data/innotechlabs/romm
+        vault.hashicorp.com/agent-inject-template-db-name: |
+          {{- with secret "secret/data/innotechlabs/romm" -}}
+          {{ .Data.data.DATABASE_NAME }}
+          {{- end -}}
+        vault.hashicorp.com/agent-inject-secret-db-user: secret/data/innotechlabs/romm
+        vault.hashicorp.com/agent-inject-template-db-user: |
+          {{- with secret "secret/data/innotechlabs/romm" -}}
+          {{ .Data.data.DATABASE_USERNAME }}
+          {{- end -}}
+        vault.hashicorp.com/agent-inject-secret-db-password: secret/data/innotechlabs/romm
+        vault.hashicorp.com/agent-inject-template-db-password: |
+          {{- with secret "secret/data/innotechlabs/romm" -}}
+          {{ .Data.data.DATABASE_PASSWORD }}
+          {{- end -}}
+        vault.hashicorp.com/agent-inject-secret-auth-key: secret/data/innotechlabs/romm
+        vault.hashicorp.com/agent-inject-template-auth-key: |
+          {{- with secret "secret/data/innotechlabs/romm" -}}
+          {{ .Data.data.ROMM_AUTH_SECRET_KEY }}
+          {{- end -}}
+    spec:
+      serviceAccountName: romm-sa
+      nodeSelector:
+        kubernetes.io/hostname: castillo
+      containers:
+        - name: server
+          image: rommapp/romm:latest
+          command: ["/bin/bash", "-ec"]
+          args:
+            - |
+              for name in db-name db-user db-password auth-key; do
+                if [[ ! -s "/vault/secrets/$name" ]]; then
+                  echo "Required Vault file missing or empty: $name" >&2
+                  exit 1
+                fi
+              done
+              export DB_NAME="$(< /vault/secrets/db-name)"
+              export DB_USER="$(< /vault/secrets/db-user)"
+              export DB_PASSWD="$(< /vault/secrets/db-password)"
+              export ROMM_AUTH_SECRET_KEY="$(< /vault/secrets/auth-key)"
+              exec /docker-entrypoint.sh
+          env:
+            - name: ROMM_DB_DRIVER
+              value: postgresql
+            - name: DB_HOST
+              value: romm-postgresql
+            - name: REDIS_HOST
+              value: romm-valkey
+            - name: ROMM_BASE_PATH
+              value: /romm
+          envFrom:
+          - configMapRef:
+              name: streaming-stack-config
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            failureThreshold: 30
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 30
+            failureThreshold: 3
+          volumeMounts:
+            - name: library
+              mountPath: /romm/library
+            - name: resources
+              mountPath: /romm/resources
+            - name: assets
+              mountPath: /romm/assets
+            - name: config
+              mountPath: /romm/config
+      volumes:
+        - name: library
+          hostPath:
+            path: /mnt/romm/library
+            type: DirectoryOrCreate
+        - name: resources
+          hostPath:
+            path: /mnt/romm/resources
+            type: DirectoryOrCreate
+        - name: assets
+          hostPath:
+            path: /mnt/romm/assets
+            type: DirectoryOrCreate
+        - name: config
+          hostPath:
+            path: /mnt/romm/config
+            type: DirectoryOrCreate

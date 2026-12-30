@@ -104,6 +104,12 @@ spec:
           mountPath: /media
         - name: music
           mountPath: /music
+        - name: podcasts
+          mountPath: /podcasts
+        - name: audiobooks
+          mountPath: /audiobooks
+        - name: games
+          mountPath: /games
       nodeSelector:
         kubernetes.io/hostname: castillo
       securityContext:
@@ -137,4 +143,16 @@ spec:
       - name: music
         hostPath:
           path: /media/multimedia2/music
+          type: Directory
+      - name: audiobooks
+        hostPath:
+          path: /media/downloads/audiobooks
+          type: Directory
+      - name: podcasts
+        hostPath:
+          path: /media/downloads/podcasts
+          type: Directory
+      - name: games
+        hostPath:
+          path: /media/downloads/games
           type: Directory
