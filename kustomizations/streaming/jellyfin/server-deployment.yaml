@@ -94,12 +94,9 @@ spec:
           mountPath: /config
         - name: assets
           mountPath: /jellyfin/jellyfin-web/custom
-        - name: configmap
-          mountPath: /config/config/branding.xml
-          subPath: branding.xml
-        - name: configmap
-          mountPath: /config/config/livetv.xml
-          subPath: livetv.xml
+        # - name: configmap
+        #   mountPath: /config/config/branding.xml
+        #   subPath: branding.xml
         - name: media
           mountPath: /media
         - name: music
@@ -108,6 +105,8 @@ spec:
           mountPath: /podcasts
         - name: audiobooks
           mountPath: /audiobooks
+        - name: books
+          mountPath: /books
         - name: games
           mountPath: /games
       nodeSelector:
@@ -144,15 +143,19 @@ spec:
         hostPath:
           path: /media/multimedia2/music
           type: Directory
+      - name: books
+        hostPath:
+          path: /media/downloads/books
+          type: DirectoryOrCreate
       - name: audiobooks
         hostPath:
           path: /media/downloads/audiobooks
-          type: Directory
+          type: DirectoryOrCreate
       - name: podcasts
         hostPath:
           path: /media/downloads/podcasts
-          type: Directory
+          type: DirectoryOrCreate
       - name: games
         hostPath:
           path: /media/downloads/games
-          type: Directory
+          type: DirectoryOrCreate

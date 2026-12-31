@@ -78,10 +78,10 @@ spec:
           mountPath: /config
         - name: podcasts
           mountPath: /podcasts
-          subPath: podcasts
         - name: podcasts
           mountPath: /audiobooks
-          subPath: audiobooks
+        - name: books
+          mountPath: /books
       nodeSelector:
         kubernetes.io/hostname: castillo
       securityContext:
@@ -102,5 +102,13 @@ spec:
           type: DirectoryOrCreate
       - name: podcasts
         hostPath:
-          path: /media/downloads
+          path: /media/downloads/podcasts
+          type: DirectoryOrCreate
+      - name: audiobooks
+        hostPath:
+          path: /media/downloads/audiobooks
+          type: DirectoryOrCreate
+      - name: books
+        hostPath:
+          path: /media/downloads/books
           type: DirectoryOrCreate

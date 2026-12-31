@@ -30,6 +30,7 @@ resources:
 - seerr
 - whisparr
 - audiobookshelf
+- lazylibrarian
 
 # Habiflix Stack
 # - dispatcharr # (deprecated)

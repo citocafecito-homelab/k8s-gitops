@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: lazylibrarian
+spec:
+  ingressClassName: cloudflare-tunnel
+  rules:
+  - host: lazylibrarian.citocafecito.work
+    http:
+      paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: lazylibrarian
+              port:
+                number: 5299

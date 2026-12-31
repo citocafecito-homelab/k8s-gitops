@@ -5,7 +5,7 @@ metadata:
 spec:
   ingressClassName: cloudflare-tunnel
   rules:
-  - host: podcasts.citocafecito.work
+  - host: audiobook.citocafecito.work
     http:
       paths:
         - path: /

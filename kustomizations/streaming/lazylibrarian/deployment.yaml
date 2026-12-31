@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lazylibrarian
+  labels:
+    app: lazylibrarian
+    app.kubernetes.io/name: lazylibrarian
+    tier: disposable
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lazylibrarian
+      app.kubernetes.io/name: lazylibrarian
+  template:
+    metadata:
+      labels:
+        app: lazylibrarian
+        app.kubernetes.io/name: lazylibrarian
+    spec:
+      enableServiceLinks: false
+      containers:
+      - name: lazylibrarian
+        image: lscr.io/linuxserver/lazylibrarian:latest
+        ports:
+        - containerPort: 5299
+        envFrom:
+        - configMapRef:
+            name: streaming-stack-config
+        env:
+        - name: DOCKER_MODS
+          value: "linuxserver/mods:universal-calibre"
+        resources:
+          requests:
+            memory: 512Mi
+            cpu: 200m
+          limits:
+            cpu: 2
+            memory: 4Gi
+        securityContext:
+          privileged: false
+          allowPrivilegeEscalation: true
+          capabilities:
+            drop: ["ALL"]
+            add: ["SYS_RAWIO", "SETPCAP", "SYS_ADMIN", "CHOWN", "SETUID", "SETGID"]
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 5299
+          initialDelaySeconds: 20
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 5
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 5299
+          initialDelaySeconds: 10
+          periodSeconds: 15
+          timeoutSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: config
+          mountPath: /config
+        - name: books
+          mountPath: /books
+        - name: downloads
+          mountPath: /downloads
+      nodeSelector:
+        kubernetes.io/hostname: catimore
+      securityContext:
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - name: config
+        hostPath:
+          path: /mnt/lazylibrarian
+          type: DirectoryOrCreate
+      - name: downloads
+        hostPath:
+          path: /media/downloads/lazylibrarian
+          type: DirectoryOrCreate
+      - name: books
+        hostPath:
+          path: /media/downloads/books
+          type: DirectoryOrCreate
